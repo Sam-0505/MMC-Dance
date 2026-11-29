@@ -20,6 +20,7 @@ Unit mean = mean over songs / pieces of the slice means [95 % bootstrap CI]; med
 | Motorica (52 pieces, 3 samples per slice) | Lodge | 0.290 | 4.79 [4.28, 5.33] | 4.17 [3.09, 5.84] | 0 % | 4 % | -0.27 |
 | Motorica (52 pieces, 3 samples per slice) | MEGA | 0.285 | 5.03 [4.44, 5.64] | 4.40 [2.60, 6.65] | 1 % | 12 % | +0.06 |
 | Motorica (52 pieces, 3 samples per slice) | MACE-Dance | 0.296 | 4.13 [3.76, 4.53] | 3.76 [2.88, 5.06] | 0 % | 8 % | +0.12 |
+| Motorica (52 pieces, 3 samples per slice) | FlowerDance | 0.351 | 2.80 [2.60, 3.05] | 2.52 [2.06, 3.36] | 1 % | 20 % | +0.16 |
 | Motorica (52 pieces, 3 samples per slice) | Ours (critic v5 + gain) | 0.395 | 4.25 [3.78, 4.83] | 3.59 [2.54, 5.01] | 0 % | 9 % | +0.19 |
 | Motorica (52 pieces, 3 samples per slice) | *synthetic A3 bounce (BPL 0.685)* | – | 0.03 | – | – | – | – |
 | Motorica (52 pieces, 3 samples per slice) | *synthetic A1 sway (BPL 0.974)* | – | 87.45 | – | – | – | – |
@@ -41,6 +42,7 @@ Unit mean = mean over songs / pieces of the slice means [95 % bootstrap CI]; med
 | Motorica | MACE-Dance − Real dance | -0.125 [-0.154, -0.096] | <0.001 | -1.26 [-2.28, -0.29] | 0.014 |
 | Motorica | Lodge − Real dance | -0.130 [-0.161, -0.100] | <0.001 | -0.60 [-1.62, +0.44] | 0.259 |
 | Motorica | MEGA − Real dance | -0.136 [-0.167, -0.104] | <0.001 | -0.36 [-1.39, +0.60] | 0.502 |
+| Motorica | FlowerDance − Real dance | -0.069 [-0.105, -0.034] | <0.001 | -2.59 [-3.53, -1.68] | <0.001 |
 
 ## Supplementary: amplitude-weighted variants (not validated; not replacements for BPL)
 
@@ -58,4 +60,5 @@ BPL_aw = |mean |A| e^{iΔφ}| / mean |A| weights frames by the band amplitude bu
 | Motorica | Lodge | 0.348 | 0.53 [0.45, 0.61] | 0.42 | – | -1.07 [-1.43, -0.72], <0.001 |
 | Motorica | MEGA | 0.345 | 0.62 [0.49, 0.76] | 0.31 | – | -0.98 [-1.36, -0.61], <0.001 |
 | Motorica | MACE-Dance | 0.353 | 0.53 [0.46, 0.61] | 0.40 | – | -1.06 [-1.44, -0.72], <0.001 |
+| Motorica | FlowerDance | 0.411 | 0.54 [0.43, 0.69] | 0.29 | – | -1.05 [-1.45, -0.68], <0.001 |
 | Motorica | Ours (critic v5 + gain) | 0.466 | 0.92 [0.77, 1.07] | 0.65 | +0.38 [+0.23, +0.55], <0.001 | -0.68 [-1.11, -0.25], 0.002 |

@@ -1,0 +1,12 @@
+{
+ "finedance": {},
+ "motorica": {
+  "flower": {
+   "FSR_pct": 2.7229037909813423,
+   "left_pct": 3.497824165329374,
+   "right_pct": 1.947983416633302,
+   "n_clips": 867,
+   "clips_without_contact": 28
+  }
+ }
+}

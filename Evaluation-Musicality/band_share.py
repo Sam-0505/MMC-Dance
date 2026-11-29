@@ -40,7 +40,8 @@ from robustness_loud import motion_signals  # noqa: E402
 TRIM = 4 * FPS
 SEED = 0
 MODELS = {'finedance': (1, ['Lodge', 'MEGADance', 'MACE released', 'FlowerDance', 'Ours critic v5 + gain']),
-          'motorica': (3, ['Lodge', 'MEGADance', 'MACE released', 'Ours critic v5 + gain'])}
+          'motorica': (3, ['Lodge', 'MEGADance', 'MACE released', 'Ours critic v5 + gain', 'FlowerDance'])}
+LATE = {'motorica': ('FlowerDance',)}  # added 2026-11-23
 STATS = ('BPL', 'r_band', 'BPL_aw', 'r_lock')
 
 
@@ -85,8 +86,9 @@ def main():
     rng = np.random.default_rng(SEED)
     real_band = clip['Real dance'][:, 1]
     p5, p25 = np.nanpercentile(real_band, [5, 25])
-    res = {}
-    for label, v in clip.items():
+    late = LATE.get(a.dataset, ())  # models added after the published run: scored after it, so earlier bootstrap draws are unchanged
+
+    def stats(v):
         r = {}
         for k, s in enumerate(STATS):
             x = v[:, k]
@@ -99,17 +101,26 @@ def main():
         ok = ~np.isnan(v[:, 0]) & ~np.isnan(v[:, 1])
         from scipy.stats import spearmanr
         r['spearman_BPL_rband_clips'] = float(spearmanr(v[ok, 0], v[ok, 1])[0])
-        res[label] = r
-    comps = {}
-    ours, base = 'Ours critic v5 + gain', 'MACE released'
-    for A_, B_ in [(ours, 'Real dance'), (ours, base), (base, 'Real dance')] + [(m, 'Real dance') for m in labels if m not in (ours, base)]:
+        return r
+
+    def compare(A_, B_):
         c = {}
         for k, s in enumerate(STATS):
             d = unit_level(clip[A_][:, k], units, order) - unit_level(clip[B_][:, k], units, order)
             d = d[~np.isnan(d)]
             c[s] = {'delta': float(d.mean()), 'ci': boot_ci(d, rng), 'p': signflip_p(d, rng), 'n_pos': int((d > 0).sum()),
                     'n_units': int(len(d))}
-        comps[f'{A_} - {B_}'] = c
+        return c
+
+    res = {label: stats(v) for label, v in clip.items() if label not in late}
+    comps = {}
+    ours, base = 'Ours critic v5 + gain', 'MACE released'
+    early = [m for m in labels if m not in late]
+    for A_, B_ in [(ours, 'Real dance'), (ours, base), (base, 'Real dance')] + [(m, 'Real dance') for m in early if m not in (ours, base)]:
+        comps[f'{A_} - {B_}'] = compare(A_, B_)
+    for m in late:
+        res[m] = stats(clip[m])
+        comps[f'{m} - Real dance'] = compare(m, 'Real dance')
     for label, r in res.items():
         print(f"{label:24s} " + '  '.join(f"{s} {r[s]['unit_mean']:.4f} (med {r[s]['clip_pct']['p50']:.4f})" for s in STATS)
               + f"  <real p5 {r['frac_below_real_p5']:.2f}  <real p25 {r['frac_below_real_p25']:.2f}  rho {r['spearman_BPL_rband_clips']:+.2f}")

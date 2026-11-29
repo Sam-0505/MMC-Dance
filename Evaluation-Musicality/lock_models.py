@@ -49,7 +49,8 @@ MOT_MODELS = {'MACE released': 'mace', 'MACE mask2s': 'mace_local2s',
               'Ours critic v5 + gain': 'mace_local2s_criticv5_s0.003_foot10_frz_gain',
               'Ours mask + guidance': 'mace_local2s_guide_s0.003',
               'Ours + foot term': 'mace_local2s_guide_s0.003_foot10', 'EDGE': 'edge', 'Lodge': 'lodge',
-              'Bailando': 'bailando', 'MEGADance': 'mega', 'Ours AIST++': 'ours_aist'}
+              'Bailando': 'bailando', 'MEGADance': 'mega', 'Ours AIST++': 'ours_aist',
+              'FlowerDance': 'flower'}  # baselines/flower_gen_motorica.py (2026-11-23)
 
 
 def interval(beats):

@@ -45,6 +45,7 @@ MODELS = {
     'Bailando': 'bailando',
     'MEGADance': 'mega',
     'Ours AIST++': 'ours_aist',   # AIST++-trained MACE + AIST++ critic + gain (gen_aist_model_motorica.py)
+    'FlowerDance': 'flower',      # baselines/flower_gen_motorica.py (2026-11-23)
 }
 if '--only' in sys.argv:   # comma-separated model labels
     _keep = sys.argv[sys.argv.index('--only') + 1].split(',')
@@ -57,6 +58,8 @@ if '--gain_only' in sys.argv:
     TAG = '_gain'
 if '--only' in sys.argv:
     TAG += '_only'
+if '--tag' in sys.argv:
+    TAG += sys.argv[sys.argv.index('--tag') + 1]
 OUT = os.path.join(HERE, 'results', f'loud_models_motorica_{N_SEEDS}seed{TAG}.json')
 
 

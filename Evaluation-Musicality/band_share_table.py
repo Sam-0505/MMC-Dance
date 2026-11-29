@@ -34,7 +34,7 @@ def main():
          '| Dataset | Model | BPL | r_band % (unit mean [CI]) | r_band % median [IQR] | < real p5 | < real p25 | Spearman BPL vs r_band (clips) |',
          '|---|---|---:|---:|---:|---:|---:|---:|']
     for d, dn, info in DS:
-        for k, r in J[d]['results'].items():
+        for k, r in sorted(J[d]['results'].items(), key=lambda kv: list(NAMES).index(kv[0])):
             b, c = r['r_band'], r['r_band']['clip_pct']
             L.append(f"| {dn} ({info}) | {NAMES[k]} | {r['BPL']['unit_mean']:.3f} | {pct(b['unit_mean'])} [{pct(b['unit_ci'][0])}, "
                      f"{pct(b['unit_ci'][1])}] | {pct(c['p50'])} [{pct(c['p25'])}, {pct(c['p75'])}] | "
@@ -59,7 +59,7 @@ def main():
           '|---|---|---:|---:|---:|---:|---:|']
     for d, dn, _ in DS:
         comps = J[d]['comparisons']
-        for k, r in J[d]['results'].items():
+        for k, r in sorted(J[d]['results'].items(), key=lambda kv: list(NAMES).index(kv[0])):
             lk = r['r_lock']
 
             def cm(key):
