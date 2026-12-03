@@ -25,6 +25,12 @@ On FineDance, MMC-Dance raises BPL from 0.304 to 0.392 and IMC from 0.055 to 0.2
 | `project-page/` | Static project page; see `project-page/DEPLOY.md` for hosting |
 | `NEGATIVE_RESULTS.md` | Approaches that were tried and removed, with where their results are kept |
 
+### Building on this repository
+
+This repository contains everything needed to reproduce and extend MMC-Dance: the metrics (BPL, IMC, BAS and their controls), the critic, the guided sampler, the baseline and evaluation scripts, and the result tables. You can work on the model directly from here.
+
+MMC-Dance does not retrain the Motion Expert. It samples from the released MACE-Dance checkpoint. If you want to **train the Motion Expert yourself** (or the Appearance Expert), follow the original MACE-Dance repository, which is the reference for the experts, their data and their training setup: **[github.com/AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance)**. Weights are on [Hugging Face](https://huggingface.co/GD-ML/MACE-Dance) and the MA-Data dataset is on [Hugging Face](https://huggingface.co/datasets/GD-ML/MACE-Dance).
+
 ### Generating MMC-Dance samples
 
 This uses the released MACE-Dance checkpoint (see the local setup notes below) and a trained critic. From `Expert-Motion/`, with the Motion Expert environment active:
