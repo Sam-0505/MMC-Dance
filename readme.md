@@ -6,7 +6,7 @@ Samir Kumar Patro, Xin Li · Texas A&M University
 [![arXiv](https://img.shields.io/badge/arXiv-2612.01167-green)](https://arxiv.org/abs/2612.01167)
 [![Project Page](https://img.shields.io/badge/Project_Page-MMC--Dance-blue)](https://sam-0505.github.io/MMC-Dance/)
 
-This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. The original MACE-Dance README follows [further below](#-mace-dance-upstream-readme).
+This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. The setup notes, dataset and weights of the original work are summarized [further below](#base-model-mace-dance).
 
 ### What is in the paper
 
@@ -62,68 +62,15 @@ MMC-Dance builds on MACE-Dance; if you use the underlying Motion Expert, please 
 
 ---
 
-## 🔽 MACE-Dance (upstream README)
+## Base model: MACE-Dance
 
-The text below is the original README of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance), kept for the experts, datasets and weights this work builds on.
-
----
-
-<p align="center">
-  <h1 align="center">🎵 MACE-Dance</h1>
-  <h3 align="center">Motion-Appearance Cascaded Experts for Music-Driven Dance Video Generation</h3>
-<p align="center">
-    Kaixing Yang<sup>1</sup> ·
-    Jiashu Zhu<sup>2,*</sup> ·
-    Xulong Tang<sup>5</sup> ·
-    Ziqiao Peng<sup>1</sup> ·
-    Xiangyue Zhang<sup>4</sup>
-    <br>
-    Puwei Wang<sup>1,†</sup> ·
-    Jiahong Wu<sup>2,†</sup> ·
-    Xiangxiang Chu<sup>2</sup> ·
-    Hongyan Liu<sup>3,†</sup> ·
-    Jun He<sup>1</sup>
-    <br><br>
-    <sup>1</sup>Renmin University of China &nbsp;
-    <sup>2</sup>AMap, Alibaba &nbsp;
-    <sup>3</sup>Tsinghua University &nbsp;
-    <sup>4</sup>Wuhan University &nbsp;
-    <sup>5</sup>Malou Tech Inc
-    <br><br>
-    <sup>*</sup>Project Leader &nbsp;
-    <sup>†</sup>Corresponding Authors
-</p>
-
-  <p align="center">
-    <a href="https://arxiv.org/abs/2512.18181">
-      <img src="https://img.shields.io/badge/arXiv-MACE--Dance-green" alt="Paper">
-    </a>
-    <a href="https://sun-happy-ykx.github.io/MACE-Dance/">
-      <img src="https://img.shields.io/badge/Project_Page-MACE--Dance-blue" alt="Project Page">
-    </a>
-    <a href="#">
-      <img src="https://img.shields.io/badge/Conference-SIGGRAPH%202026-orange" alt="Conference">
-    </a>
-  </p>
-</p>
-
-<p align="center">
-  <img src="teaser.png" width="90%" alt="MACE-Dance teaser">
-</p>
-
-<p align="center">
-  <em>
-    MACE-Dance is a cascaded expert framework for music-driven dance video generation,
-    explicitly decoupling motion generation and appearance synthesis to produce
-    kinematically plausible, artistically expressive, and visually coherent dance videos.
-  </em>
-</p>
+MMC-Dance is built on **MACE-Dance** (Yang, Zhu, Tang, Peng, Zhang, Wang, Wu, Chu, Liu, He; SIGGRAPH 2026; [arXiv:2512.18181](https://arxiv.org/abs/2512.18181), [project page](https://sun-happy-ykx.github.io/MACE-Dance/), [code](https://github.com/AMAP-ML/MACE-Dance)). The sections below summarize the parts of that work this repository relies on (the two experts, the MA-Data dataset, the weights and the setup). All credit for them belongs to the original authors.
 
 ---
 
-## ✨ Overview
+### MACE-Dance overview
 
-**MACE-Dance** is the official PyTorch implementation of the SIGGRAPH 2026 paper:
+**MACE-Dance** is described in the SIGGRAPH 2026 paper:
 
 > **MACE-Dance: Motion-Appearance Cascaded Experts for Music-Driven Dance Video Generation**
 
@@ -141,7 +88,7 @@ Instead of using 2D keypoints as the intermediate representation, MACE-Dance ado
 
 ---
 
-## 🧩 Repository Structure
+### Repository structure (original MACE-Dance layout)
 
 ```bash
 MACE-Dance/
@@ -154,14 +101,14 @@ MACE-Dance/
 ```
 ---
 
-## 📚 MA-Data Dataset
+### MA-Data dataset
 
 We provide **MA-Data**, a large-scale dataset for music-driven dance video generation, containing **~70K video clips** spanning **116 hours** across **20+ dance genres**. Please refer to the [dataset page](https://huggingface.co/datasets/GD-ML/MACE-Dance) for more details.
 
 
 ---
 
-## 🏋️ Model Weights
+### Model weights
 
 The source code for **MACE-Dance** is fully open-source. For the model weights of the Appearance Expert, please visit the link below to request access or download:
 
@@ -169,13 +116,13 @@ The source code for **MACE-Dance** is fully open-source. For the model weights o
 
 ---
 
-## 📏 Evaluation Protocol
+### MACE-Dance evaluation protocol
 
 We provide a motion–appearance evaluation protocol for music-driven dance video generation, including motion quality assessment based on ViTPose keypoints and appearance quality assessment based on VBench. Please refer to `Evaluation-Motion` and `Evaluation-Appearance` for details.
 
 ---
 
-## 📌 Notes
+### Notes
 
 - The repository is organized into **expert modules** and **evaluation modules**.
 - Please check the subfolder READMEs for environment setup, inference, and evaluation details.
@@ -183,7 +130,7 @@ We provide a motion–appearance evaluation protocol for music-driven dance vide
 
 ---
 
-## 🛠️ Local Setup Notes (tested on a single RTX 4090, 24 GB)
+### Local setup notes (tested on a single RTX 4090, 24 GB)
 
 These notes are specific to this fork and are not from the original authors.
 
@@ -222,9 +169,9 @@ video. The Appearance Expert's pose/face control videos are provided only as sam
 
 ---
 
-## 📄 Citation
+### MACE-Dance citation
 
-If you find this project useful, please consider citing our paper:
+If you use the MACE-Dance experts, please cite their paper:
 
 ```bibtex
 @inproceedings{yang2026macedance,
@@ -237,6 +184,6 @@ If you find this project useful, please consider citing our paper:
 
 ---
 
-## 🙏 Acknowledgement
+### Acknowledgement (MACE-Dance)
 
-This work was supported in part by the National Nature Science Foundation of China under Grants **62436010**, **72572090**, **62572474**, and **62172421**, and in part by the Tsinghua University School of Economics and Management Research Grant.
+The MACE-Dance authors state that their work was supported in part by the National Nature Science Foundation of China under Grants **62436010**, **72572090**, **62572474**, and **62172421**, and in part by the Tsinghua University School of Economics and Management Research Grant.
