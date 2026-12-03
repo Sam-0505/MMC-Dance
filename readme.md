@@ -6,7 +6,7 @@ Samir Kumar Patro, Xin Li · Texas A&M University
 [![arXiv](https://img.shields.io/badge/arXiv-2612.01167-green)](https://arxiv.org/abs/2612.01167)
 [![Project Page](https://img.shields.io/badge/Project_Page-MMC--Dance-blue)](https://sam-0505.github.io/MMC-Dance/)
 
-This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. The setup notes, dataset and weights of the original work are summarized [further below](#base-model-mace-dance).
+This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. Setup notes are [further below](#setup-notes-tested-on-a-single-rtx-4090-24-gb).
 
 ### What is in the paper
 
@@ -29,11 +29,11 @@ On FineDance, MMC-Dance raises BPL from 0.304 to 0.392 and IMC from 0.055 to 0.2
 
 This repository contains everything needed to reproduce and extend MMC-Dance: the metrics (BPL, IMC, BAS and their controls), the critic, the guided sampler, the baseline and evaluation scripts, and the result tables. You can work on the model directly from here.
 
-MMC-Dance does not retrain the Motion Expert. It samples from the released MACE-Dance checkpoint. If you want to **train the Motion Expert yourself** (or the Appearance Expert), follow the original MACE-Dance repository, which is the reference for the experts, their data and their training setup: **[github.com/AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance)**. Weights are on [Hugging Face](https://huggingface.co/GD-ML/MACE-Dance) and the MA-Data dataset is on [Hugging Face](https://huggingface.co/datasets/GD-ML/MACE-Dance).
+MMC-Dance does not retrain the Motion Expert. It samples from the released MACE-Dance checkpoint. If you want to **train the Motion Expert yourself** (or the Appearance Expert), follow the original MACE-Dance repository, which is the reference for the experts, their data and their training setup: **[github.com/AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance)**. The released weights are on [Hugging Face](https://huggingface.co/GD-ML/MACE-Dance).
 
 ### Generating MMC-Dance samples
 
-This uses the released MACE-Dance checkpoint (see the local setup notes below) and a trained critic. From `Expert-Motion/`, with the Motion Expert environment active:
+This uses the released MACE-Dance checkpoint (see the setup notes below) and a trained critic. From `Expert-Motion/`, with the Motion Expert environment active:
 
 ```bash
 # 1. train the beat-phase critic (small, low-capacity v5)
@@ -64,81 +64,11 @@ The paper's tables are produced by scripts in `Evaluation-Musicality/`, for exam
 }
 ```
 
-MMC-Dance builds on MACE-Dance; if you use the underlying Motion Expert, please also cite the MACE-Dance paper (BibTeX at the end of this file).
+MMC-Dance builds on MACE-Dance; its BibTeX is at the end of this file.
 
 ---
 
-## Base model: MACE-Dance
-
-MMC-Dance is built on **MACE-Dance** (Yang, Zhu, Tang, Peng, Zhang, Wang, Wu, Chu, Liu, He; SIGGRAPH 2026; [arXiv:2512.18181](https://arxiv.org/abs/2512.18181), [project page](https://sun-happy-ykx.github.io/MACE-Dance/), [code](https://github.com/AMAP-ML/MACE-Dance)). The sections below summarize the parts of that work this repository relies on (the two experts, the MA-Data dataset, the weights and the setup). All credit for them belongs to the original authors.
-
----
-
-### MACE-Dance overview
-
-**MACE-Dance** is described in the SIGGRAPH 2026 paper:
-
-> **MACE-Dance: Motion-Appearance Cascaded Experts for Music-Driven Dance Video Generation**
-
-Music-driven dance video generation is challenging because it requires simultaneously modeling:
-
-- **Motion quality**: kinematically plausible and artistically expressive dance motion
-- **Appearance quality**: high-fidelity visual synthesis with strong spatiotemporal consistency
-
-To address this, **MACE-Dance** decomposes the task into two cascaded experts:
-
-- **🕺 Motion Expert**: generates music-aligned **3D dance motion**
-- **🎨 Appearance Expert**: synthesizes the final **dance video** conditioned on motion and reference appearance
-
-Instead of using 2D keypoints as the intermediate representation, MACE-Dance adopts **3D SMPL motion**, which provides better spatial fidelity, cleaner supervision, and stronger robustness for downstream video synthesis.
-
----
-
-### Repository structure (original MACE-Dance layout)
-
-```bash
-MACE-Dance/
-├── Expert-Motion/           # Motion Expert: music-to-3D dance motion
-├── Expert-Appearance/       # Appearance Expert: motion-guided video synthesis
-├── Evaluation-Motion/       # Motion-dimension evaluation
-├── Evaluation-Appearance/   # Appearance-dimension evaluation
-├── teaser.png
-└── README.md
-```
----
-
-### MA-Data dataset
-
-We provide **MA-Data**, a large-scale dataset for music-driven dance video generation, containing **~70K video clips** spanning **116 hours** across **20+ dance genres**. Please refer to the [dataset page](https://huggingface.co/datasets/GD-ML/MACE-Dance) for more details.
-
-
----
-
-### Model weights
-
-The source code for **MACE-Dance** is fully open-source. For the model weights of the Appearance Expert, please visit the link below to request access or download:
-
-👉 **[Click here to access MACE-Dance Model Weights](https://huggingface.co/GD-ML/MACE-Dance)**
-
----
-
-### MACE-Dance evaluation protocol
-
-We provide a motion–appearance evaluation protocol for music-driven dance video generation, including motion quality assessment based on ViTPose keypoints and appearance quality assessment based on VBench. Please refer to `Evaluation-Motion` and `Evaluation-Appearance` for details.
-
----
-
-### Notes
-
-- The repository is organized into **expert modules** and **evaluation modules**.
-- Please check the subfolder READMEs for environment setup, inference, and evaluation details.
-- Some released example files are for demonstration only; please replace them with your own predictions / ground-truth files during evaluation.
-
----
-
-### Local setup notes (tested on a single RTX 4090, 24 GB)
-
-These notes are specific to this fork and are not from the original authors.
+## Setup notes (tested on a single RTX 4090, 24 GB)
 
 **Weights.** The MACE weights are not gated, but are packaged as `.7z` archives in
 <https://huggingface.co/GD-ML/MACE-Dance> (`Expert-Appearance/Expert-Appearance.7z`,
@@ -175,9 +105,9 @@ video. The Appearance Expert's pose/face control videos are provided only as sam
 
 ---
 
-### MACE-Dance citation
+## Citing MACE-Dance
 
-If you use the MACE-Dance experts, please cite their paper:
+MMC-Dance builds on MACE-Dance. If you use its experts, please cite:
 
 ```bibtex
 @inproceedings{yang2026macedance,
@@ -187,9 +117,3 @@ If you use the MACE-Dance experts, please cite their paper:
   year={2026}
 }
 ```
-
----
-
-### Acknowledgement (MACE-Dance)
-
-The MACE-Dance authors state that their work was supported in part by the National Nature Science Foundation of China under Grants **62436010**, **72572090**, **62572474**, and **62172421**, and in part by the Tsinghua University School of Economics and Management Research Grant.
