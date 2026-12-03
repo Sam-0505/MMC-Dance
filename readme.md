@@ -1,3 +1,73 @@
+# MMC-Dance: Music–Motion Coupling in 3D Dance Generation
+
+**Beyond Beat Alignment: Measuring and Improving Music–Motion Coupling in 3D Dance Generation**
+Samir Kumar Patro, Xin Li · Texas A&M University
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.01167-green)](https://arxiv.org/abs/2612.01167)
+[![Project Page](https://img.shields.io/badge/Project_Page-MMC--Dance-blue)](https://sam-0505.github.io/MMC-Dance/)
+
+This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. The original MACE-Dance README follows [further below](#-mace-dance-upstream-readme).
+
+### What is in the paper
+
+- **Beat-Phase Locking (BPL):** sustained, offset-invariant phase consistency between whole-body quantity of motion and the musical beat rate.
+- **Intensity–Motion Coupling (IMC):** zero-lag correlation between smoothed movement speed and the audio RMS envelope.
+- **MMC-Dance:** a training-free change to the MACE-Dance Motion Expert. A ±2 s local cross-attention mask plus guidance from a frozen beat-phase critic, with a root-rotation gradient mask, a motion-dependent gain and a foot-contact correction. The generator is not retrained.
+
+On FineDance, MMC-Dance raises BPL from 0.304 to 0.392 and IMC from 0.055 to 0.223 over MACE-Dance. See the [project page](https://sam-0505.github.io/MMC-Dance/) for videos and full tables.
+
+### Where things are
+
+| Path | Contents |
+|---|---|
+| `Expert-Motion/` | MACE-Dance Motion Expert (model, training and test code) and the run scripts (`run_*.sh`) that chain generation and evaluation |
+| `Evaluation-Musicality/` | BPL, IMC and BAS code, controls and validation, baselines, the guided sampler (`mace_sampler.py`), the critic (`critic4.py`), the generation script `gen_mace_test.py` and the result tables (`results/`). See its own `readme.md` |
+| `project-page/` | Static project page; see `project-page/DEPLOY.md` for hosting |
+| `NEGATIVE_RESULTS.md` | Approaches that were tried and removed, with where their results are kept |
+
+### Generating MMC-Dance samples
+
+This uses the released MACE-Dance checkpoint (see the local setup notes below) and a trained critic. From `Expert-Motion/`, with the Motion Expert environment active:
+
+```bash
+# 1. train the beat-phase critic (small, low-capacity v5)
+python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/critic_v5.pt
+
+# 2. generate the 84 FineDance test excerpts, 10 seeds
+python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
+    --local_attn 2 --lock_guide 0.003 --lock_foot 10 --lock_freeze_root \
+    --critic_guide --gain_ref 0.49 \
+    --critic_ckpt ../Evaluation-Musicality/data/critic/critic_v5.pt \
+    --out_dir ../Evaluation-Musicality/data/mace_test_mmc
+```
+
+`--local_attn 2` is the ±2 s mask, `--lock_guide` is the guidance scale (η), `--lock_foot` the number of foot-correction steps, `--lock_freeze_root` the root-rotation gradient mask, and `--gain_ref` the reference speed (m/s) of the motion-dependent gain. `data/` folders are git-ignored: the critic checkpoint and generated samples are not in the repository, and the critic has to be trained first. `Expert-Motion/run_critic_v5.sh` and `run_critic_v5_full.sh` show the full pipeline, including the evaluation scripts. The FineDance and Motorica data are downloaded from their own sources and are not included.
+
+The paper's tables are produced by scripts in `Evaluation-Musicality/`, for example `finedance_main_table.py`, `ablation_table.py`, `mismatch_ranking.py` and `band_share_table.py`. Their outputs are checked in under `Evaluation-Musicality/results/`.
+
+### Citation
+
+```bibtex
+@article{patro2026beyond,
+  title         = {Beyond Beat Alignment: Measuring and Improving Music--Motion Coupling in 3D Dance Generation},
+  author        = {Patro, Samir Kumar and Li, Xin},
+  year          = {2026},
+  eprint        = {2612.01167},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+```
+
+MMC-Dance builds on MACE-Dance; if you use the underlying Motion Expert, please also cite the MACE-Dance paper (BibTeX at the end of this file).
+
+---
+
+## 🔽 MACE-Dance (upstream README)
+
+The text below is the original README of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance), kept for the experts, datasets and weights this work builds on.
+
+---
+
 <p align="center">
   <h1 align="center">🎵 MACE-Dance</h1>
   <h3 align="center">Motion-Appearance Cascaded Experts for Music-Driven Dance Video Generation</h3>
