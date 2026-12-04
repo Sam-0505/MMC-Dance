@@ -13,5 +13,4 @@ $P $E/beat_suite.py --dataset motorica --tag _frz --mot_models mask_guide=mace_l
   foot=mace_local2s_guide_s0.003_foot10 final=$M > $L/beat_suite.log 2>&1
 $P $E/motorica_compare.py --tag _frz --models released=mace foot=mace_local2s_guide_s0.003_foot10 final=$M > $L/motorica_compare.log 2>&1
 $P $E/fsr_table.py --tag _frz_mot --mot final=$M > $L/fsr.log 2>&1
-$P $E/tmd_bench_table.py --tag _frz_mot --mot final=$M > $L/tmd.log 2>&1
 echo "all done" >> $L/status.log

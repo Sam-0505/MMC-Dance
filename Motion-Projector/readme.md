@@ -57,7 +57,7 @@ Headless rendering uses EGL (`PYOPENGL_PLATFORM=egl` is set automatically).
 Builds the Appearance Expert's three inputs from a **real** dance clip, following Wan2.2's own
 preprocessing: `reference.png` (first frame), `pose_video.mp4` (ViTPose skeleton) and
 `face_video.mp4` (512×512 face-landmark crop). Reference, pose and face all come from the same clip,
-a *reconstruction* setup like the samples in `Expert-Appearance/data/`. It does not use music and
+a *reconstruction* setup. It does not use music and
 is not how a generated dance is made.
 
 ```bash
@@ -78,6 +78,6 @@ audio); the shards are sequential `.tar.gz`, so streaming the head of one shard 
 
 - **Face-control video is not produced.** SMPL has no facial information, and the paper does not
   describe how the face video is obtained for a generated dance. Wan-Animate needs one, so for
-  tests a face video from `Expert-Appearance/data/` has been used as a stand-in.
+  tests a face video from another clip has been used as a stand-in.
 - SMPL has no finger articulation, so hand keypoints are coarse compared to real-video pose.
 - No retargeting of the skeleton to the reference image's body proportions or position.

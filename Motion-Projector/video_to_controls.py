@@ -4,7 +4,7 @@ Follows the preprocessing recipe of Wan2.2's `process_pipepline.py` (non-retarge
 frames resized by area to 1280x720 (divisor 16), ViTPose-H wholebody keypoints, the
 Wan-Animate skeleton drawn on black, and a 512x512 face crop (face-landmark box, scale 1.3).
 Reference, pose and face all come from the same clip, i.e. a reconstruction setup. It is
-what the sample data in Expert-Appearance/data/ looks like, and how training pairs could be
+what the MACE-Dance Appearance Expert sample data looks like, and how training pairs could be
 built from MA-Data's real-video (Appearance) subset.
 
 Example:
@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "wan_preprocess"))  # vendored modules use flat imports
 
 DEFAULT_CONTROL_FRAMES = 77  # Wan Animate consumes num_frames - 4 (81 -> 77)
-SAMPLE_FPS = 16  # frame rate of the sample controls in Expert-Appearance/data/
+SAMPLE_FPS = 16  # frame rate of the MACE-Dance Appearance Expert sample controls
 
 
 def parse_args():

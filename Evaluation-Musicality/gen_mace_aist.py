@@ -1,4 +1,4 @@
-"""Generate Motion Expert dances on the AIST++ music segments used by aist_loudness.py.
+"""Generate Motion Expert dances on the AIST++ music segments.
 
     cd Expert-Motion
     .venv/bin/python ../Evaluation-Musicality/gen_mace_aist.py --n 10
