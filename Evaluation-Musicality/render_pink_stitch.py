@@ -3,7 +3,7 @@ gain), 5.0-15.0 s of the clip at 30 fps, the loudness graph under the three figu
 
 No Appearance Expert: the SMPL mesh of each motion (the Motion Projector's own mesh render) is shown directly as a
 featureless pink body on a pale background, so no person's look (face, clothes, scene) is added and nothing is generated
-by Wan. Same motions as the skeleton and appearance videos (seed 3). The graph is Expert-Appearance/outputs/gain198/strip.png
+by Wan. Same motions as the skeleton and appearance videos (seed 3). The graph is Evaluation-Musicality/data/render_out/gain198/strip.png
 (stitch_appearance_gain.py strip).
 
     cd Motion-Projector
@@ -13,7 +13,7 @@ by Wan. Same motions as the skeleton and appearance videos (seed 3). The graph i
 ground plane so that travel cannot leave the panel; needs `stitch_appearance_gain.py strip --full` first (graph over 34 s).
 Writes loudness_198_slice0_pink_full.mp4.
 
-Writes Expert-Appearance/outputs/gain198/loudness_198_slice0_pink.mp4.
+Writes Evaluation-Musicality/data/render_out/gain198/loudness_198_slice0_pink.mp4.
 """
 import argparse
 import json
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, 'Motion-Projector', 'wan_preprocess'))
 sys.path.insert(0, os.path.join(ROOT, 'Motion-Projector'))
 import smpl_render  # noqa: E402
 
-OUT = os.path.join(ROOT, 'Expert-Appearance', 'outputs', 'gain198')
+OUT = os.path.join(HERE, 'data', 'render_out', 'gain198')
 EX = os.path.join(HERE, 'data', 'appearance_examples')
 SMPL = os.path.join(ROOT, 'Motion-Projector', 'models', 'smpl', 'SMPL_NEUTRAL_chumpyfree.pkl')
 WAV = os.path.join(ROOT, 'Expert-Motion', 'data', 'test', 'wavs_sliced', '198_slice0.wav')

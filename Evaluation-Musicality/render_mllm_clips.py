@@ -15,6 +15,7 @@ import argparse
 import csv
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -37,8 +38,7 @@ LODGE_DZ = -1.26  # Lodge's FineDance world puts the pelvis ~1.26 m higher than 
 CAMERA_METHODS = ('released', 'ours')  # the shared camera is ALWAYS fitted to this pair, so adding a method never changes it
 SMPL = os.path.join(ROOT, 'Motion-Projector', 'models', 'smpl', 'SMPL_NEUTRAL_chumpyfree.pkl')
 WAV_DIR = os.path.join(ROOT, 'Expert-Motion', 'data', 'test', 'wavs_sliced')
-FF = os.path.join(ROOT, 'Expert-Appearance', '.venv', 'lib', 'python3.10', 'site-packages', 'imageio_ffmpeg',
-                  'binaries', 'ffmpeg-linux-x86_64-v7.0.2')
+FF = shutil.which('ffmpeg') or 'ffmpeg'  # system ffmpeg
 SALT = 'mmc-mllm-v2'  # v2 = full-trajectory camera, 1280x720; v1 videos (portrait, height-only framing) are superseded
 
 

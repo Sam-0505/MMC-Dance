@@ -14,7 +14,7 @@ SMPL files: export_smpl_gain.py --slice 161_slice2 --seed 6 --tag lock --variant
 --full (2026-11-09): the whole 34 s clip (1020 frames; there is no 5.1 s Wan window to respect), each figure centred on its
 pelvis in the ground plane (as the skeleton videos do) so that travel cannot leave the panel, and the graph scrolls: 6 s
 around a fixed cursor. Writes lock_161_slice2_pink_full.mp4 (+ strip_full.png, strip_full.json).
-Writes Expert-Appearance/outputs/lock161/lock_161_slice2_pink.mp4 (+ strip.png, strip.json).
+Writes Evaluation-Musicality/data/render_out/lock161/lock_161_slice2_pink.mp4 (+ strip.png, strip.json).
 """
 import argparse
 import json
@@ -27,7 +27,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
-OUT = os.path.join(ROOT, 'Expert-Appearance', 'outputs', 'lock161')
+OUT = os.path.join(HERE, 'data', 'render_out', 'lock161')
 EX = os.path.join(HERE, 'data', 'appearance_examples')
 SMPL = os.path.join(ROOT, 'Motion-Projector', 'models', 'smpl', 'SMPL_NEUTRAL_chumpyfree.pkl')
 WAV = os.path.join(ROOT, 'Expert-Motion', 'data', 'test', 'wavs_sliced', '161_slice2.wav')

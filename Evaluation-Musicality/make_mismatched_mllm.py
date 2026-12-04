@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -23,7 +24,7 @@ from multicomponent import SEED, GT_DIR  # noqa: E402
 from robustness_loud import song_bpm, matches  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
-FF = os.path.join(ROOT, 'Expert-Appearance', '.venv', 'lib', 'python3.10', 'site-packages', 'imageio_ffmpeg', 'binaries', 'ffmpeg-linux-x86_64-v7.0.2')
+FF = shutil.which('ffmpeg') or 'ffmpeg'  # system ffmpeg
 WAV = os.path.join(ROOT, 'Expert-Motion', 'data', 'test', 'wavs_sliced')
 V3, OUT = os.path.join(HERE, 'data', 'mllm_finedance_v3'), os.path.join(HERE, 'data', 'mllm_finedance_v3_mismatch')
 SALT = 'mmc-mllm-v3-mismatch'
