@@ -21,9 +21,8 @@ On FineDance, MMC-Dance raises BPL from 0.304 to 0.392 and IMC from 0.055 to 0.2
 | Path | Contents |
 |---|---|
 | `Expert-Motion/` | MACE-Dance Motion Expert (model, training and test code) and the run scripts (`run_*.sh`) that chain generation and evaluation |
-| `Evaluation-Musicality/` | BPL, IMC and BAS code, controls and validation, baselines, the guided sampler (`mace_sampler.py`), the critic (`critic4.py`), the generation script `gen_mace_test.py` and the result tables (`results/`). See its own `readme.md` |
-| `project-page/` | Static project page; see `project-page/DEPLOY.md` for hosting |
-| `NEGATIVE_RESULTS.md` | Approaches that were tried and removed, with where their results are kept |
+| `Evaluation-Musicality/` | BPL (`lock_models.py`), IMC (`loud_models.py`, `loud_models_motorica.py`) and BAS code, controls and validation, the guided sampler (`mace_sampler.py`), the critic (`critic4.py`), the generation script `gen_mace_test.py` and the table scripts. Outputs are written to `results/` |
+| `project-page/` | Static project page (plain HTML, can be hosted on GitHub Pages) |
 
 ### Building on this repository
 
@@ -49,7 +48,7 @@ python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
 
 `--local_attn 2` is the ±2 s mask, `--lock_guide` is the guidance scale (η), `--lock_foot` the number of foot-correction steps, `--lock_freeze_root` the root-rotation gradient mask, and `--gain_ref` the reference speed (m/s) of the motion-dependent gain. `data/` folders are git-ignored: the critic checkpoint and generated samples are not in the repository, and the critic has to be trained first. `Expert-Motion/run_critic_v5.sh` and `run_critic_v5_full.sh` show the full pipeline, including the evaluation scripts. The FineDance and Motorica data are downloaded from their own sources and are not included.
 
-The paper's tables are produced by scripts in `Evaluation-Musicality/`, for example `finedance_main_table.py`, `ablation_table.py`, `mismatch_ranking.py` and `band_share_table.py`. Their outputs are checked in under `Evaluation-Musicality/results/`.
+The paper's tables are produced by scripts in `Evaluation-Musicality/`, for example `finedance_main_table.py`, `ablation_table.py`, `mismatch_ranking.py` and `band_share_table.py`. They write their outputs to `Evaluation-Musicality/results/`, which is empty in the repository: generate the samples, run the evaluation scripts, then the table scripts.
 
 ### Citation
 
