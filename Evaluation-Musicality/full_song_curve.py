@@ -1,5 +1,5 @@
 """Full-song coupling curve (2026-11-04): does one-shot coupling hold over whole FineDance test songs (39-193 s),
-far past the 34 s slices of length_curve.py?
+far past the 34 s slices of the earlier length experiments?
 
 Each of the 19 test songs is generated in one shot over its full length (cropped to 240 + 130 k frames so the
 stitched sampler fits), 10 samples per song. EDGE's 35-dim baseline features are recomputed on the full wav
@@ -7,7 +7,7 @@ stitched sampler fits), 10 samples per song. EDGE's 35-dim baseline features are
 FineDance release motion (smooth; finedance_common). Song 130's wav is 17 s longer than its motion; frame 0 =
 music 0 is assumed, as for the slices.
 
-Score: zero-lag own-song Delta between slow treble flux and slow body energy (sigma 15), as in length_curve.py, in
+Score: zero-lag own-song Delta between slow treble flux and slow body energy (sigma 15), in
 non-overlapping windows (8 s and 34 s) along the song: r(own music window, energy window) minus the mean r with
 every same-size window of the other 18 songs. Windows are binned by start time; per song mean per bin, 95% CI by
 bootstrap over the songs present in the bin. Prediction from the window-length diagnostic: the 34 s LoRA model holds
@@ -133,7 +133,7 @@ def prepare():
 
 def generate(label, checkpoint, local_attn, stitch, inp):
     from mace_sampler import MaceSampler
-    from length_curve import local_cross_attention
+    from mace_sampler import local_cross_attention
     d = os.path.join(CACHE, label)
     os.makedirs(d, exist_ok=True)
     sampler = MaceSampler(checkpoint) if checkpoint else MaceSampler()

@@ -7,7 +7,7 @@ Each slice is 34 s of the take's own wav; baseline features are extracted from t
 FineDance test slices). Style labels: motorica_common.STYLE_TO_MACE. Own- and wrong-music scores use the same MACE
 dance, so the label does not enter Delta.
 Writes data/motorica/mace/joints.npy (slices, seeds, 1020, 24, 3) float16 and slices.json.
---local_attn 2 (2026-11-04): +-2 s cross-attention mask (length_curve.local_cross_attention), written to
+--local_attn 2 (2026-11-04): +-2 s cross-attention mask (mace_sampler.local_cross_attention), written to
 data/motorica/<--out_name, default mace_local2s>; seeds are the same as the released run (paired noise).
 --lock_guide <scale> (2026-11-05): beat-locking guidance (MaceSampler.sample_guided), only on the non-overlapping
 slices that beat_suite.py scores (offset % 1020 == 0); null beats = slices of other takes. Written to
@@ -70,7 +70,7 @@ def main():
         from critic import load_critic
         critic = load_critic(path=args.critic_ckpt)
     if args.local_attn:
-        from length_curve import local_cross_attention
+        from mace_sampler import local_cross_attention
         local_cross_attention(sampler.model.diffusion.model, round(args.local_attn * 30))
     out = np.zeros((len(slices), args.seeds, SLICE_LEN, 24, 3), dtype=np.float16)
     for s in range(args.seeds):

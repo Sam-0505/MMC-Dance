@@ -15,10 +15,6 @@ Expert-Motion/renders/
 Expert-Motion/logs/
 Expert-Motion/wandb/
 
-# Motion Projector: weights and generated artifacts
-Motion-Projector/models/
-Motion-Projector/outputs/
-Motion-Projector/logs/
 
 # Reference papers
 papers/
@@ -30,3 +26,6 @@ papers/
 graphify-out/
 **/graphify-out/
 .vscode/
+
+# Leftover local Appearance-side folder (no longer part of the repository)
+Motion-Projector/

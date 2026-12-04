@@ -5,7 +5,7 @@ ends, so the shown window starts at frame PRE*30 = the requested start), and EDG
 (build_long_clips.baseline_features, the same extractor as the FineDance long clips). The custom slices are generated IN ONE BATCH with
 the 84 FineDance test slices, because ours' critic guidance contrasts each slice with the other songs in the batch (critic_groups);
 the settings are those of the evaluated runs (MACE released: MaceSampler.sample; ours: local attention 2 s, lock_guide 0.003, t_max 600,
-root-relative, foot 10 iters mu 0.1, frozen root rotation, MMC critic, gain_ref 0.49, grad_smooth 0 = export_smpl_gain CANDIDATES[0]).
+root-relative, foot 10 iters mu 0.1, frozen root rotation, MMC critic, gain_ref 0.49, grad_smooth 0).
 MACE-Dance and MMC-Dance need a FineDance genre label; --genre sets it for every song. Needs the Motion Expert test data in Expert-Motion/data/test (run from Expert-Motion) and the critic
 checkpoint data/critic/mmc_dance_critic.pt (included in the repository; critic4.py retrains it).
 
@@ -74,7 +74,7 @@ def main():
     ap.add_argument('--models', nargs='+', default=['oneshot', 'gain'], choices=['oneshot', 'gain'])
     a = ap.parse_args()
     from critic import load_critic
-    from export_smpl_gain import make_sampler
+    from mace_sampler import make_sampler
     from dataset.quaternion import ax_from_6v
     from model.metric import style2s
     assert a.genre in style2s, style2s

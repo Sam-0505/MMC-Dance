@@ -2,7 +2,7 @@
 
 One-shot 34 s samples (gen_mace_test.py, 84 test slices x 10 seeds) of the released model, the +-2 s / +-4 s masks
 and the stitched sampler, next to the real test dance. All joints in the model's own Z-up frame (the real motion is
-mapped with export_smpl_examples.yup_to_zup and the same SMPL forward kinematics), metres, 30 fps.
+mapped with yup_to_zup (below) and the same SMPL forward kinematics), metres, 30 fps.
   div_k / div_g  : the authors' Div_k / Div_g (models: results/authors_metrics.json), with the real test dance
                    scored the same way here for reference
   seed_div       : mean pairwise distance between the 10 samples of one slice (root-relative joints, m), i.e. how
@@ -37,8 +37,20 @@ MODELS = {'released': 'mace_test', 'mask_2s': 'mace_test_local2s', 'mask_4s': 'm
 OUT = os.path.join(HERE, 'results', 'motion_quality_extra.json')
 
 
+def yup_to_zup(q, pos):
+    """Inverse of rotate_pred_like_gt. q (T, 72), pos (T, 3) -> same, Z-up."""
+    import torch
+    from pytorch3d.transforms import (RotateAxisAngle, axis_angle_to_quaternion, quaternion_multiply,
+                                      quaternion_to_axis_angle)
+    q = torch.as_tensor(q, dtype=torch.float32).reshape(1, -1, 24, 3).clone()
+    pos = torch.as_tensor(pos, dtype=torch.float32).reshape(1, -1, 3)
+    rot = torch.tensor([0.7071068, 0.7071068, 0, 0]).unsqueeze(0)
+    q[:, :, :1] = quaternion_to_axis_angle(quaternion_multiply(rot, axis_angle_to_quaternion(q[:, :, :1])))
+    pos = RotateAxisAngle(90, axis='X', degrees=True).transform_points(pos)
+    return q[0].reshape(-1, 72).numpy(), pos[0].numpy()
+
+
 def real_joints(names):
-    from export_smpl_examples import yup_to_zup
     smpl = SMPLSkeleton('cuda')
     out = []
     for n in names:

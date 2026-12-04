@@ -36,7 +36,7 @@ def main():
     ap.add_argument('--checkpoint', default='./runs/train/exp/weights/train-3750.pt')
     ap.add_argument('--stitch', action='store_true', help='overlapping 8 s windows (MaceSampler.sample_stitched)')
     ap.add_argument('--local_attn', type=float,
-                    help='seconds: restrict cross-attention to +- this around each frame (length_curve.local_cross_attention)')
+                    help='seconds: restrict cross-attention to +- this around each frame (mace_sampler.local_cross_attention)')
     ap.add_argument('--zero_cols', type=int, nargs='*', default=[], help='feature columns set to 0')
     ap.add_argument('--beta', type=float, help='GFT guidance mix at inference (default 0.75)')
     ap.add_argument('--lock_guide', type=float, default=0, help='beat-locking guidance scale (MaceSampler.sample_guided)')
@@ -66,7 +66,7 @@ def main():
 
     sampler = MaceSampler(args.checkpoint)
     if args.local_attn:
-        from length_curve import local_cross_attention
+        from mace_sampler import local_cross_attention
         local_cross_attention(sampler.model.diffusion.model, round(args.local_attn * 30))
     if args.beta is not None:
         import functools

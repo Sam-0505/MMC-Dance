@@ -7,7 +7,7 @@ k_ch2/k_ch3 (YouTube T28Av5QZtUc) and the BV1jv4y1z7Lt choreographies are not us
 those sources were unavailable as of 2026-10.
 
 Add 'motion_start': <seconds into the source track> to an entry once the start has been
-checked by eye (render_imperial_check.py); eval_imperial.py then uses it instead of searching.
+checked by eye; eval_imperial.py then uses it instead of searching.
 """
 SUBSET = {
     'k_ch0': {'url': 'https://www.youtube.com/watch?v=WhHEQ-W3x5Y', 'start': 40, 'end': 55},

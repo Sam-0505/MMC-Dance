@@ -1,7 +1,7 @@
 """Long training clips for the long-clip musicality fine-tune (2026-11-03).
 
 One-shot MACE matches real dancers' music coupling up to ~17 s and falls behind from ~20 s
-(Evaluation-Musicality/length_curve.py), while it trains only on 8 s slices. This builds 34 s training clips
+while it trains only on 8 s slices. This builds 34 s training clips
 (1020 frames, the test length) so the loss L_EDGE + lambda [1 - r(slow treble, slow body energy)] sees that regime.
 
 Motion: not stored again. The 8 s training slices <song>_slice<k> start every 1 s (30 frames) and are identical where

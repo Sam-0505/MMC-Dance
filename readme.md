@@ -21,12 +21,12 @@ On FineDance, MMC-Dance raises BPL from 0.304 to 0.392 and IMC from 0.055 to 0.2
 | Path | Contents |
 |---|---|
 | `Expert-Motion/` | MACE-Dance Motion Expert (model, training and test code) and the run scripts (`run_*.sh`) that chain generation and evaluation |
-| `Evaluation-Musicality/` | BPL (`lock_models.py`), IMC (`loud_models.py`, `loud_models_motorica.py`) and BAS code, controls and validation, the guided sampler (`mace_sampler.py`), the critic (`critic4.py`), the generation script `gen_mace_test.py` and the table scripts. Outputs are written to `results/` |
+| `Evaluation-Musicality/` | The guided sampler (`mace_sampler.py`), the critic (`critic4.py`, `critic.py`), generation scripts (`gen_mace_test.py`, `gen_wild_songs.py`, `gen_mace_motorica.py`), and the evaluation scripts: BPL (`lock_models.py`), IMC (`loud_models.py`, `loud_models_motorica.py`), BAS (`beat_suite.py`), the authors' FID/DIV metrics (`authors_metrics.py`), foot skating (`fsr_table.py`), and the validity and control experiments. Scores are written to `results/` |
 | `project-page/` | Static project page (plain HTML, can be hosted on GitHub Pages) |
 
 ### Building on this repository
 
-This repository contains everything needed to reproduce and extend MMC-Dance: the metrics (BPL, IMC, BAS and their controls), the critic, the guided sampler, the evaluation scripts and the table scripts. You can work on the model directly from here.
+This repository contains everything needed to reproduce and extend MMC-Dance: the metrics (BPL, IMC, BAS and their controls), the critic, the guided sampler and the evaluation scripts. You can work on the model directly from here.
 
 MMC-Dance does not retrain the Motion Expert. It samples from the released MACE-Dance checkpoint. If you want to **train the Motion Expert yourself**, follow the original MACE-Dance repository, which is the reference for its data and training setup: **[github.com/AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance)**. The released weights are on [Hugging Face](https://huggingface.co/GD-ML/MACE-Dance).
 
@@ -69,11 +69,11 @@ python ../Evaluation-Musicality/lock_models.py --dataset motorica --seeds 3
 python ../Evaluation-Musicality/loud_models_motorica.py
 ```
 
-`lock_models.py` is BPL and `loud_models.py` / `loud_models_motorica.py` are IMC. The validity and control experiments are `shift_surrogate.py`, `tempo_detune.py`, `artificial_controls.py`, `bpl_beat_surrogates.py`, `mismatch_ranking.py` and `band_share.py`; `finedance_main_table.py`, `motorica_main_table.py` and `ablation_table.py` build the paper tables. Outputs go to `Evaluation-Musicality/results/`, which is empty in the repository, and `data/` folders are git-ignored: generate the samples first, then run the evaluation scripts, then the table scripts. The FineDance and Motorica data are downloaded from their own sources and are not included.
+`lock_models.py` is BPL and `loud_models.py` / `loud_models_motorica.py` are IMC. `beat_suite.py` gives BAS, `authors_metrics.py` the FID_k / FID_g / DIV_k / DIV_g of the MACE-Dance paper, and `fsr_table.py` the foot-skating ratio. The validity and control experiments are `shift_surrogate.py`, `tempo_detune.py`, `artificial_controls.py`, `bpl_beat_surrogates.py`, `mismatch_ranking.py` and `band_share.py`. Each script prints its scores and writes a JSON file to `Evaluation-Musicality/results/`, which is empty in the repository; `data/` folders are git-ignored. Generate the samples first, then run the evaluation scripts. The FineDance and Motorica data are downloaded from their own sources and are not included.
 
 ### License
 
-The MMC-Dance code added in this repository is released under the [MIT License](LICENSE). The MACE-Dance Motion Expert code it builds on comes from [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance) and is not covered by this license; see that repository for its terms.
+The MMC-Dance code added in this repository is released under the [MIT License](LICENSE). The MACE-Dance Motion Expert code it builds on comes from [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance) and is not covered by this license; see that repository for its terms and [THIRD_PARTY.md](THIRD_PARTY.md) for the full list of third-party components.
 
 ### Citation
 
@@ -113,8 +113,6 @@ You should end up with `Expert-Motion/runs/train/exp/weights/train-3750.pt` (the
 - **FineDance** (7.7 h): download the public release from the dataset authors' links at <https://github.com/li-ronghui/FineDance> and place it at `Evaluation-Musicality/data/finedance/finedance/` with the subfolders `label_json/`, `motion/`, `music_npy/` and `music_wav/`.
 - **Motorica Dance** (Motorica evaluation only): download the dataset (links are in the Listen, Denoise, Action! repository, <https://github.com/simonalexanderson/ListenDenoiseAction>) and place it at `Evaluation-Musicality/data/motorica/motorica_dance_dataset/` with `bvh/` and `wav/`.
 
-**4. SMPL model (only for rendering).** `Motion-Projector/` needs the SMPL neutral model at `Motion-Projector/models/smpl/SMPL_NEUTRAL_chumpyfree.pkl` (register and download it from <https://smpl.is.tue.mpg.de>). The ViTPose and YOLO weights fetched by `Motion-Projector/download_weights.py` are only needed to extract poses from video, not for MMC-Dance.
-
 **Environment.** The Motion Expert needs torch 2.4.0, and `transformers` must be `<5`
 (`transformers` 5.x removed APIs that `mamba-ssm` imports). Install the prebuilt wheels
 rather than compiling (CUDA 12, torch 2.4, Python 3.10):
@@ -126,7 +124,7 @@ pip install "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.5.3
 pip install pytorch3d==0.7.8 --find-links https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py310_cu121_pyt240/download.html
 ```
 
-**Scope.** `Expert-Motion/test.py` is the original MACE-Dance test script: it evaluates on the released test set and writes SMPL motion to `eval/`. To dance to an arbitrary song use `Evaluation-Musicality/gen_wild_songs.py` (section 1). Neither renders video; see `Motion-Projector/` for that.
+**Scope.** `Expert-Motion/test.py` is the original MACE-Dance test script: it evaluates on the released test set and writes SMPL motion to `eval/`. To dance to an arbitrary song use `Evaluation-Musicality/gen_wild_songs.py` (section 1). Neither renders video.
 
 ---
 

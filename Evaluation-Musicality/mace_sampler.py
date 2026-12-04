@@ -311,3 +311,36 @@ class MaceSampler:
         _, x = torch.split(x, (4, x.shape[2] - 4), dim=2)
         q = ax_from_6v(x[:, :, 3:].reshape(x.shape[0], x.shape[1], 24, 6)).to(self.device)
         return d.smpl.forward(q, x[:, :, :3].to(self.device)).cpu().numpy()
+
+
+def local_cross_attention(net, half_width):
+    """Restrict every dance layer's cross-attention to music frames within +-half_width frames of the query
+    (the +-2 s mask of MMC-Dance is half_width = 60 at 30 fps). Training-free: it only changes the attention mask at sampling time."""
+    for layer in net.dancelayerstack:
+        t = layer.transformer
+
+        def forward(x, mem, t=t):
+            q = torch.arange(x.shape[1], device=x.device)
+            k = torch.arange(mem.shape[1], device=x.device)
+            mask = (q[:, None] - k[None]).abs() > half_width  # True = not allowed
+            kv = t.norm_music(mem)
+            x = t.dropout_cross(t.cross_attn(t.norm_dance(x), kv, kv, attn_mask=mask, need_weights=False)[0])
+            return t.dropout2(t.linear2(t.dropout1(t.activation(t.linear1(t.norm(x))))))
+
+        t.forward = forward
+
+
+def make_sampler(local):
+    """MaceSampler (released checkpoint), optionally with the +-2 s local cross-attention mask; keep['x'] holds the last
+    normalized sample so that rotations and root translation can be read back after sampling."""
+    sampler = MaceSampler()
+    if local:
+        local_cross_attention(sampler.model.diffusion.model, 60)
+    keep = {}
+    orig = sampler.to_joints
+
+    def to_joints(x):
+        keep['x'] = x.detach().cpu()
+        return orig(x)
+    sampler.to_joints = to_joints
+    return sampler, keep
