@@ -6,7 +6,7 @@ the release stopped:
     WANDB_MODE=offline .venv/bin/python train.py --feature_type baseline --batch_size 64 \
         --checkpoint runs/train/exp/weights/train-3750.pt --exp_name ft --epochs 100 --save_interval 25
 
---arch edge trains the original EDGE denoiser instead (see hprc/README.md).
+--arch edge trains the original EDGE denoiser instead.
 """
 import torch
 
