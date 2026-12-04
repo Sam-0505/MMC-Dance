@@ -50,6 +50,10 @@ python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
 
 The paper's tables are produced by scripts in `Evaluation-Musicality/`, for example `finedance_main_table.py`, `ablation_table.py`, `mismatch_ranking.py` and `band_share_table.py`. They write their outputs to `Evaluation-Musicality/results/`, which is empty in the repository: generate the samples, run the evaluation scripts, then the table scripts.
 
+### License
+
+The MMC-Dance code added in this repository is released under the [MIT License](LICENSE). The MACE-Dance Motion Expert code it builds on comes from [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance) and is not covered by this license; see that repository for its terms.
+
 ### Citation
 
 ```bibtex
