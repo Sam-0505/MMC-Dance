@@ -23,7 +23,7 @@ Motion-Projector/logs/
 # Reference papers
 papers/
 
-# local secrets (TAMU AI API key for the MLLM judge)
+# local secrets
 .env
 
 # Tool output and editor settings
