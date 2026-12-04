@@ -30,15 +30,16 @@ This repository contains everything needed to reproduce and extend MMC-Dance: th
 
 MMC-Dance does not retrain the Motion Expert. It samples from the released MACE-Dance checkpoint. If you want to **train the Motion Expert yourself**, follow the original MACE-Dance repository, which is the reference for its data and training setup: **[github.com/AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance)**. The released weights are on [Hugging Face](https://huggingface.co/GD-ML/MACE-Dance).
 
-### Generating MMC-Dance samples
+### 1. Generating dance from audio
 
-This uses the released MACE-Dance checkpoint (see the setup notes below) and a trained critic. From `Expert-Motion/`, with the Motion Expert environment active:
+MMC-Dance samples from the released MACE-Dance checkpoint (see the setup notes below), so no training of the Motion Expert is needed. From `Expert-Motion/`, with the Motion Expert environment active:
 
 ```bash
-# 1. train the beat-phase critic (small, low-capacity v5)
-python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/critic_v5.pt
+# any song: a 34 s segment starting at the given time (needs the critic from step 2 and the FineDance test set generated once)
+python ../Evaluation-Musicality/gen_wild_songs.py --ffmpeg ffmpeg --genre Choreography \
+    --song mysong /path/to/song.mp3 0:48 --models oneshot gain
 
-# 2. generate the 84 FineDance test excerpts, 10 seeds
+# the 84 FineDance test excerpts, 10 seeds
 python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
     --local_attn 2 --lock_guide 0.003 --lock_foot 10 --lock_freeze_root \
     --critic_guide --gain_ref 0.49 \
@@ -46,9 +47,29 @@ python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
     --out_dir ../Evaluation-Musicality/data/mace_test_mmc
 ```
 
-`--local_attn 2` is the ±2 s mask, `--lock_guide` is the guidance scale (η), `--lock_foot` the number of foot-correction steps, `--lock_freeze_root` the root-rotation gradient mask, and `--gain_ref` the reference speed (m/s) of the motion-dependent gain. `data/` folders are git-ignored: the critic checkpoint and generated samples are not in the repository, and the critic has to be trained first. `Expert-Motion/run_critic_v5.sh` and `run_critic_v5_full.sh` show the full pipeline, including the evaluation scripts. The FineDance and Motorica data are downloaded from their own sources and are not included.
+`gen_wild_songs.py` writes `oneshot` (MACE-Dance) and `gain` (MMC-Dance) motions for your song under `Evaluation-Musicality/data/wild/`. In `gen_mace_test.py`, `--local_attn 2` is the ±2 s mask, `--lock_guide` the guidance scale (η), `--lock_foot` the number of foot-correction steps, `--lock_freeze_root` the root-rotation gradient mask, and `--gain_ref` the reference speed (m/s) of the motion-dependent gain.
 
-The paper's tables are produced by scripts in `Evaluation-Musicality/`, for example `finedance_main_table.py`, `ablation_table.py`, `mismatch_ranking.py` and `band_share_table.py`. They write their outputs to `Evaluation-Musicality/results/`, which is empty in the repository: generate the samples, run the evaluation scripts, then the table scripts.
+### 2. Training the beat guidance
+
+The guidance comes from a small frozen beat-phase critic (`critic4.py`, v5: low capacity, 4 body-part speeds), trained once on FineDance:
+
+```bash
+python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/critic_v5.pt
+```
+
+The sampler `mace_sampler.py` applies it with the ±2 s attention mask, the root-rotation gradient mask, the motion-dependent gain and the foot-contact correction. `Expert-Motion/run_critic_v5.sh` and `run_critic_v5_full.sh` chain training, generation and evaluation.
+
+### 3. Evaluating BPL and IMC
+
+```bash
+# BPL (beat-phase locking) and IMC (intensity-motion coupling) on the FineDance test excerpts and on Motorica
+python ../Evaluation-Musicality/lock_models.py --dataset finedance --seeds 10
+python ../Evaluation-Musicality/loud_models.py --seeds 10
+python ../Evaluation-Musicality/lock_models.py --dataset motorica --seeds 3
+python ../Evaluation-Musicality/loud_models_motorica.py
+```
+
+`lock_models.py` is BPL and `loud_models.py` / `loud_models_motorica.py` are IMC. The validity and control experiments are `shift_surrogate.py`, `tempo_detune.py`, `artificial_controls.py`, `bpl_beat_surrogates.py`, `mismatch_ranking.py` and `band_share.py`; `finedance_main_table.py`, `motorica_main_table.py` and `ablation_table.py` build the paper tables. Outputs go to `Evaluation-Musicality/results/`, which is empty in the repository, and `data/` folders are git-ignored: generate the samples first, then run the evaluation scripts, then the table scripts. The FineDance and Motorica data are downloaded from their own sources and are not included.
 
 ### License
 
