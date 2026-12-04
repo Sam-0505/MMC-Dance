@@ -25,3 +25,8 @@ papers/
 
 # local secrets (TAMU AI API key for the MLLM judge)
 .env
+
+# Tool output and editor settings
+graphify-out/
+**/graphify-out/
+.vscode/
