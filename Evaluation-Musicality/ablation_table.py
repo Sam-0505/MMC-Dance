@@ -14,11 +14,11 @@ difference of two independent seeds). FSR / Lock / Loud have no stored per-seed 
     .venv/bin/python ../Evaluation-Musicality/ablation_table.py --tenseed  # 10-seed means -> results/ablation_table_10seed.{json,md}
 
 --tenseed: every row has 10 seeds and seed k uses the same noise in every row, so each metric gives 10 paired differences
-(row - Full, one per seed). FID_k/FID_g/DIV_k/DIV_g/BAS/FID_s/DIV_s: '*' if the 95% t-interval of their mean (9 df) excludes 0
-(FID_s/DIV_s also need |difference| >= 0.05, as for seed 1). Lock/Loud: 95% bootstrap over the 19 songs of the 10-seed
+(row - Full, one per seed). FID_k/FID_g/DIV_k/DIV_g/BAS: '*' if the 95% t-interval of their mean (9 df) excludes 0
+Lock/Loud: 95% bootstrap over the 19 songs of the 10-seed
 per-song means, paired by song. FSR: pooled over the 10 seeds, no noise estimate, never starred.
 Inputs: authors_metrics_ablation10.json, fsr_table_abl10.json, lock_models_finedance_10seed_rescaled_abl10.json,
-loud_models_10seed_abl10.json, genre_metric_ablation_seed0..9.json.
+loud_models_10seed_abl10.json.
 Inputs: authors_metrics_ablation.json (--seeds 1), fsr_table_abl1.json, lock_models_finedance_1seed_rescaled_abl1.json,
 loud_models_finedance_seed1_abl.json (commands in Expert-Motion/run_ablation.sh and the session log).
 """
@@ -49,8 +49,8 @@ ROWS = [  # label, data dir, fsr key, Lock/Loud model key
 ]
 AUTH = [('FID_k', 'FID_k', False), ('FID_g', 'FID_g', False), ('DIV_k', 'Div_k', True), ('DIV_g', 'Div_g', True),
         ('BAS', 'BAS', True)]
-COLS = ['FID_k', 'FID_g', 'FID_s', 'FSR', 'DIV_k', 'DIV_g', 'DIV_s', 'BAS', 'Lock', 'Loud']
-UP = {'FID_s': False, 'DIV_s': True, 'FID_k': False, 'FID_g': False, 'FSR': False, 'DIV_k': True, 'DIV_g': True, 'BAS': True, 'Lock': True, 'Loud': True}
+COLS = ['FID_k', 'FID_g', 'FSR', 'DIV_k', 'DIV_g', 'BAS', 'Lock', 'Loud']
+UP = {'FID_k': False, 'FID_g': False, 'FSR': False, 'DIV_k': True, 'DIV_g': True, 'BAS': True, 'Lock': True, 'Loud': True}
 
 
 def load(n):
@@ -63,20 +63,18 @@ def main():
         fsr = load('fsr_table_abl10.json')['finedance']
         lock = load('lock_models_finedance_10seed_rescaled_abl10.json')['per_unit']
         loud = load('loud_models_10seed_abl10.json')['per_song']
-        gseeds = [load(f'genre_metric_ablation_seed{k}.json') for k in range(10)]
+        n_seeds = 10
     else:
         am = load('authors_metrics_ablation.json')
         fsr = load('fsr_table_abl1.json')['finedance']
         lock = load('lock_models_finedance_1seed_rescaled_abl1.json')['per_unit']
         loud = load('loud_models_finedance_seed1_abl.json')['per_song']
-        gseeds = [load('genre_metric_ablation_seed0.json')]
-    genre = gseeds[0]
+        n_seeds = 1
     sd_full = {c: load('authors_metrics_gain10.json')[ROWS[-1][1]][m]['sd'] for c, m, _ in AUTH}
     vals, songs, runs = {}, {}, {}
     for label, d, fk, key in ROWS:
-        runs[label] = {c: np.array(am[d][m]['runs'][:len(gseeds)]) for c, m, _ in AUTH}
-        runs[label] |= {c: np.array([g[fk][c] for g in gseeds]) for c in ('FID_s', 'DIV_s')}
-        assert all(len(v) == len(gseeds) for v in runs[label].values()), (label, {c: len(v) for c, v in runs[label].items()})
+        runs[label] = {c: np.array(am[d][m]['runs'][:n_seeds]) for c, m, _ in AUTH}
+        assert all(len(v) == n_seeds for v in runs[label].values()), (label, {c: len(v) for c, v in runs[label].items()})
         vals[label] = {c: float(runs[label][c].mean()) for c in runs[label]} | {'FSR': fsr[fk]['FSR_pct']}
         order = sorted(lock[key]['own'])
         songs[label] = {'Lock': np.array([lock[key]['own'][s] for s in order]),
@@ -100,18 +98,13 @@ def main():
                 dd = runs[label][c] - runs[FULL][c]
                 h = T975_9 * dd.std(ddof=1) / np.sqrt(len(dd)) if label != FULL else 0.0
                 cell['ci'] = [float(dd.mean() - h), float(dd.mean() + h)] if label != FULL else None
-                cell['flag'] = bool(label != FULL and (cell['ci'][0] > 0 or cell['ci'][1] < 0)
-                                    and (c not in ('FID_s', 'DIV_s') or abs(diff) >= 0.05))
-            elif c in ('FID_s', 'DIV_s'):   # bootstrap over slices (genre_metric_ablation.py); also needs a practical size
-                g = genre[[k for l, d_, k, _ in ROWS if l == label][0]].get(f'{c}_minus_full_ci95')
-                cell['ci'] = g
-                cell['flag'] = bool(g and (g[0] > 0 or g[1] < 0) and abs(diff) >= 0.05)
+                cell['flag'] = bool(label != FULL and (cell['ci'][0] > 0 or cell['ci'][1] < 0))
             elif c != 'FSR':
                 cell['flag'] = bool(label != FULL and abs(diff) > 2.83 * sd_full[c])
             row[c] = cell
         out[label] = row
     tag = '_10seed' if TEN else ''
-    json.dump({'rows': out, 'full_seed_sd_10seeds': sd_full, 'n_seeds': len(gseeds)},
+    json.dump({'rows': out, 'full_seed_sd_10seeds': sd_full, 'n_seeds': n_seeds},
               open(os.path.join(R, f'ablation_table{tag}.json'), 'w'), indent=1)
 
     def fmt(c, x):
@@ -143,10 +136,9 @@ def main():
             cells.append(f'{dfmt(c, r["diff"])}{"‡" if r.get("src") else ""}{ci}{mark}')
         L.append(f'| {label} | ' + ' | '.join(cells) + ' |')
     if TEN:
-        L += ['', '‡ = MACE released value copied from the MACE paper (Table 2), as in the main table; it has no per-seed runs, so its difference from Full has no interval and is never starred. The MACE row\'s FID_s, FSR, DIV_s, Lock and Loud are ours.', '', '10 seeds per row; seed k uses the same noise in every row, so differences from Full are paired by seed. '
-              'FID_k/FID_g/FID_s/DIV_k/DIV_g/DIV_s/BAS: 95% t-interval (9 df) of the mean of the 10 per-seed differences; `*` if it '
-              'excludes 0 (FID_s/DIV_s also need |difference| >= 0.05). FID_s / DIV_s: MEGADance genre-classifier style metrics '
-              '(genre_metric_ablation.py, one value per seed, averaged). Lock/Loud: 95% bootstrap interval over the 19 songs of '
+        L += ['', '‡ = MACE released value copied from the MACE paper (Table 2), as in the main table; it has no per-seed runs, so its difference from Full has no interval and is never starred. The MACE row\'s FSR, Lock and Loud are ours.', '', '10 seeds per row; seed k uses the same noise in every row, so differences from Full are paired by seed. '
+              'FID_k/FID_g/DIV_k/DIV_g/BAS: 95% t-interval (9 df) of the mean of the 10 per-seed differences; `*` if it '
+              'excludes 0. Lock/Loud: 95% bootstrap interval over the 19 songs of '
               'the 10-seed per-song means, paired by song. FSR pooled over the 10 seeds; it has no noise estimate, so it is never '
               'starred. FSR in %. "Full - critic" keeps the foot term with a vanishing guidance scale (gain and frozen root act '
               'only on the guidance push, so they have no effect there).']
@@ -154,11 +146,8 @@ def main():
         open(os.path.join(R, 'ablation_table_10seed.md'), 'w').write(md + '\n')
         print(md)
         return
-    L += ['', 'FID_s / DIV_s: MEGADance genre-classifier style metrics (genre_metric_ablation.py); `*` needs the 95% slice-bootstrap '
-          'interval to exclude 0 AND |difference| >= 0.05. They respond only to the mask: every variant that keeps the mask matches Full '
-          'to within 0.002 (classifier outputs differ by ~0.002 against a spread of 1.4 across clips), so the guidance components '
-          'neither help nor hurt genre style by this measure.', '',
-          '‡ = MACE released value copied from the MACE paper (Table 2), as in the main table; it has no per-seed runs, so its difference from Full has no interval and is never starred. The MACE row\'s FID_s, FSR, DIV_s, Lock and Loud are ours.', '',
+    L += ['',
+          '‡ = MACE released value copied from the MACE paper (Table 2), as in the main table; it has no per-seed runs, so its difference from Full has no interval and is never starred. The MACE row\'s FSR, Lock and Loud are ours.', '',
           'One seed (the first sample per slice; every row shares its noise). FID_k/FID_g/DIV_k/DIV_g/BAS: `*` if |difference| > 2.83 x the Full '
           'model\'s seed SD over its 10 stored seeds (shown in the italic row). Lock/Loud: 95% bootstrap interval over the 19 songs, '
           'paired by song. FSR has no noise estimate, so it is never starred. FSR in %. "Full - critic" keeps the foot term with a '

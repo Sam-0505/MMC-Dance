@@ -30,7 +30,8 @@ from scipy.signal import argrelextrema
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.getcwd())
 sys.path.insert(0, HERE)
-sys.path.insert(0, '/home/sam0505/Documents/Code/dance_baselines/Bailando/utils')
+if os.environ.get('BAILANDO_UTILS'):   # optional: Bailando's utils/ (only needed for its own metric functions)
+    sys.path.insert(0, os.environ['BAILANDO_UTILS'])
 from features.kinetic import extract_kinetic_features  # noqa: E402
 from features.manual_new import extract_manual_features  # noqa: E402
 from metrics_new import calc_fid, calculate_avg_distance, normalize  # noqa: E402

@@ -40,12 +40,8 @@ MODELS = {
     'Ours critic v5 + gain': 'mace_local2s_criticv5_s0.003_foot10_frz_gain',
     'Ours mask + guidance': 'mace_local2s_guide_s0.003',
     'Ours + foot term': 'mace_local2s_guide_s0.003_foot10',
-    'EDGE': 'edge',
-    'Lodge': 'lodge',
-    'Bailando': 'bailando',
-    'MEGADance': 'mega',
+
     'Ours AIST++': 'ours_aist',   # AIST++-trained MACE + AIST++ critic + gain (gen_aist_model_motorica.py)
-    'FlowerDance': 'flower',      # baselines/flower_gen_motorica.py (2026-11-23)
 }
 if '--only' in sys.argv:   # comma-separated model labels
     _keep = sys.argv[sys.argv.index('--only') + 1].split(',')
@@ -138,7 +134,7 @@ def main():
     res['Real dance']['q_wilcoxon'] = res['Real dance']['p_wilcoxon']
 
     paired = {}
-    for a, b in (('Ours critic v5', 'Lodge'), ('Ours final', 'Lodge'), ('Ours critic v5', 'Ours final')):
+    for a, b in (('Ours critic v5', 'MACE released'), ('Ours final', 'MACE released'), ('Ours critic v5', 'Ours final')):
         if a in per and b in per:
             dd = per[a]['delta'] - per[b]['delta']
             paired[f'{a} - {b}'] = {'diff': float(dd.mean()), 'ci': boot_ci(dd, rng), 'p_perm': signflip_p(dd, rng),

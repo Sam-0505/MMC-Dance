@@ -1,4 +1,4 @@
-"""Lodge's Foot Skating Ratio (FSR) for every model of the comparison tables, FineDance test and Motorica (2026-11-06).
+"""Lodge's Foot Skating Ratio (FSR) for real dance, MACE-Dance and MMC-Dance, FineDance test and Motorica (2026-11-06).
 
 Port of the official code, li-ronghui/LODGE metric/foot_skating.py (calc_foot_skating_ratio), to our Z-up SMPL joint
 arrays (30 fps, metres), keeping its rules exactly:
@@ -9,8 +9,7 @@ arrays (30 fps, metres), keeping its rules exactly:
     (the official code averages the two horizontal components, it does not take the norm);
   * a contact frame slides when the ankle or the toe has tangent magnitude > 0.01 m / frame (0.3 m/s);
   * ratio = sliding frames / contact frames, per foot; per clip; FSR = mean over clips of (left + right) / 2.
-Lodge reports it in % (FineDance GT 6.22 %, Lodge 2.76 %, EDGE 20.04 %, Bailando 18.76 %, its Table 1) and MACE's
-Table 2 copies those numbers as .062-style fractions. Here: %.
+Reported here in % (the MACE paper's Table 2 uses .062-style fractions).
 
 Joints: SMPL ankles 7 / 8, toes 10 / 11 (models; real FineDance via motion_quality_extra.real_joints, Z-up). Real
 Motorica: BVH LeftFoot / RightFoot (ankle) and LeftToeBase / RightToeBase, Y-up -> heights along y; its joint placement
@@ -31,10 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.getcwd())
 OUT = os.path.join(HERE, 'results', 'fsr_table.json')
-FD = {'real': None, 'edge': 'mace_test_edge', 'lodge': 'mace_test_lodge', 'bailando': 'mace_test_bailando',
-      'mega': 'mace_test_mega', 'released': 'mace_test', 'ours': 'mace_test_mask2s_guide10_s0.003'}
-MOT = {'real': None, 'edge': 'edge', 'lodge': 'lodge', 'bailando': 'bailando', 'mega': 'mega', 'released': 'mace',
-       'ours': 'mace_local2s_guide_s0.003'}
+FD = {'real': None, 'released': 'mace_test', 'ours': 'mace_test_mask2s_guide10_s0.003'}
+MOT = {'real': None, 'released': 'mace', 'ours': 'mace_local2s_guide_s0.003'}
 SMPL_FEET = (7, 8, 10, 11)       # l ankle, r ankle, l toe, r toe
 BODY_FEET = (15, 19, 16, 20)     # BVH LeftFoot, RightFoot, LeftToeBase, RightToeBase
 

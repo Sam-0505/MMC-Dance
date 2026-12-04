@@ -47,12 +47,7 @@ MODELS = {   # label -> data dir (FineDance test generations, 84 slices)
     'Ours critic v5 + gain': 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10',
     'Ours mask + guidance': 'mace_test_mask2s_guide10_s0.003',
     'Ours + foot term': 'mace_test_mask2s_guide10_s0.003_foot10_10seeds',
-    'FlowerDance': 'mace_test_flower',
     'Abl - mask': 'mace_test_abl_nomask', 'Abl - critic': 'mace_test_abl_nocritic', 'Abl - foot': 'mace_test_abl_nofoot', 'Abl - frozen root': 'mace_test_abl_nofrz',
-    'EDGE': 'mace_test_edge',
-    'Lodge': 'mace_test_lodge',
-    'Bailando': 'mace_test_bailando',
-    'MEGADance': 'mace_test_mega',
 }
 # --models 'A,B,...' keeps only those labels (e.g. the main-table rows at 10 seeds, since the ablation dirs hold one seed);
 # --tag X appends X to the output name so the full-model files are not overwritten.
@@ -129,7 +124,7 @@ def main():
     res['Real dance']['q_wilcoxon'] = res['Real dance']['p_wilcoxon']
 
     paired = {}
-    for a, b in (('Ours critic v5', 'Lodge'), ('Ours final', 'Lodge'), ('Ours critic v5', 'Ours final')):
+    for a, b in (('Ours critic v5', 'MACE released'), ('Ours final', 'MACE released'), ('Ours critic v5', 'Ours final')):
         if a in per and b in per:
             dd = per[a]['delta'] - per[b]['delta']
             paired[f'{a} - {b}'] = {'diff': float(dd.mean()), 'ci': boot_ci(dd, rng), 'p_perm': signflip_p(dd, rng),

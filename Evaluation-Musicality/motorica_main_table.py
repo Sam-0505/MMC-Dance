@@ -1,7 +1,7 @@
 """Motorica main comparison table, same layout as finedance_main_table.py (2026-11-10).
 
-Rows: Real dance, Lodge, MEGA, MACE (released), FlowerDance (added 2026-11-23), Ours (critic v5 + gain). Every cell is ours (3 samples per slice):
-the MACE paper has no Motorica numbers. Motorica is out of domain for all four models (trained on FineDance).
+Rows: Real dance, MACE (released), Ours (critic v5 + gain). Every cell is ours (3 samples per slice):
+the MACE paper has no Motorica numbers. Motorica is out of domain for both models (trained on FineDance).
 
   FID_k, FID_g, DIV_k, DIV_g : authors' protocol (authors_metrics code) against their FineDance test reference, from
                                motorica_compare_*.json 'fid' (FID_k_fd, FID_g_fd, Div_k, Div_g). Not defined for the
@@ -16,7 +16,7 @@ import json
 import os
 import sys
 
-from finedance_main_table import BASE_COLS as COLS, table_lines
+from finedance_main_table import COLS, table_lines
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, 'results')
@@ -37,18 +37,9 @@ def build():
     fsr = {**load('fsr_table.json')['motorica'], **load('fsr_table_gain_mot.json')['motorica']}
     lock = load('lock_models_motorica_3seed_rescaled_slides.json')['results']
     loud = load('loud_models_motorica_3seed_gain.json')['results']
-    # FlowerDance (2026-11-23, baselines/flower_gen_motorica.py): same scripts and settings, separate result files
-    cmp_f = load('motorica_compare_flower.json')['fid']
-    beat['flower'] = load('beat_suite_motorica_flower.json')['table']['flower']
-    fsr['flower'] = load('fsr_table_flower_mot.json')['motorica']['flower']
-    lock['FlowerDance'] = load('lock_models_motorica_3seed_rescaled_slides_flower.json')['results']['FlowerDance']
-    loud['FlowerDance'] = load('loud_models_motorica_3seed_gain_only_flower.json')['results']['FlowerDance']
     spec = {  # row: (fid dict, beat key, fsr key, lock key, loud key)
         'Real dance': (None, 'real', 'real', 'Real dance', 'Real dance'),
-        'Lodge': (cmp_b['lodge'], 'lodge', 'lodge', 'Lodge', 'Lodge'),
-        'MEGA': (cmp_b['mega'], 'mega', 'mega', 'MEGADance', 'MEGADance'),
         'MACE': (cmp_b['released'], 'released', 'released', 'MACE released', 'MACE released'),
-        'FlowerDance': (cmp_f['flower'], 'flower', 'flower', 'FlowerDance', 'FlowerDance'),
         'Ours (critic v5 + gain)': (cmp_g['gain'], 'gain', 'gain', 'Ours critic v5 + gain',
                                     'Ours (critic v5 + mask + gain)'),
     }
@@ -71,7 +62,7 @@ if __name__ == '__main__':
     rows, cb, cg = build()
     tag = '_fdref' if REF == 'fd' else ''
     json.dump(rows, open(os.path.join(R, f'motorica_main_table{tag}.json'), 'w'), indent=1)
-    note = ('Bold = best, underline = second best among the five models (Real dance excluded). FSR in %. '
+    note = ('Bold = best, underline = second best among the two models (Real dance excluded). FSR in %. '
             'All cells are ours (3 samples per slice, 289 slices); MACE\'s paper has no Motorica numbers. ')
     if REF == 'fd':
         note += ('FID/DIV use the authors\' protocol against their FineDance test reference (how FineDance-like the '
@@ -80,6 +71,6 @@ if __name__ == '__main__':
         note += ('FID_k / DIV_k: Bailando kinetic features on the shared 21-joint body, against real Motorica '
                  '(Real dance DIV_k is the real slices themselves; no FID for the real row). FID_g / DIV_g are not '
                  'reported: the geometric features need SMPL-24 joints that real Motorica does not have.')
-    md = '\n'.join(table_lines(rows, dagger=False, cols=COLS)) + '\n\n' + note
+    md = '\n'.join(table_lines(rows, cols=COLS)) + '\n\n' + note
     open(os.path.join(R, f'motorica_main_table{tag}.md'), 'w').write(md + '\n')
     print(md)

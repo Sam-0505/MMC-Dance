@@ -39,9 +39,9 @@ from robustness_loud import motion_signals  # noqa: E402
 
 TRIM = 4 * FPS
 SEED = 0
-MODELS = {'finedance': (1, ['Lodge', 'MEGADance', 'MACE released', 'FlowerDance', 'Ours critic v5 + gain']),
-          'motorica': (3, ['Lodge', 'MEGADance', 'MACE released', 'Ours critic v5 + gain', 'FlowerDance'])}
-LATE = {'motorica': ('FlowerDance',)}  # added 2026-11-23
+MODELS = {'finedance': (1, ['MACE released', 'Ours critic v5 + gain']),
+          'motorica': (3, ['MACE released', 'Ours critic v5 + gain'])}
+LATE = {}
 STATS = ('BPL', 'r_band', 'BPL_aw', 'r_lock')
 
 

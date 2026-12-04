@@ -23,8 +23,8 @@ $P $E/gen_mace_motorica.py --seeds 3 --local_attn 2 --lock_guide 0.003 --lock_fo
   --critic_ckpt $CK --out_name $M > $L/gen_mot.log 2>&1 || log "gen motorica failed"
 log "generated Motorica"
 
-FD="mask_2s=mace_test_local2s final=$FINAL critic_v5=mace_test_$R edge=mace_test_edge lodge=mace_test_lodge bailando=mace_test_bailando lodge_guided=mace_test_lodge_guide_frz_foot"
-MOT="mask_2s=mace_local2s final=mace_local2s_guide_s0.003_foot10_frz critic_v5=$M edge=edge lodge=lodge bailando=bailando"
+FD="mask_2s=mace_test_local2s final=$FINAL critic_v5=mace_test_$R"
+MOT="mask_2s=mace_local2s final=mace_local2s_guide_s0.003_foot10_frz critic_v5=$M"
 $P $E/beat_suite.py --dataset finedance --tag _cmp_v5 --tempo_null --fd_models $FD > $L/beat_fd.log 2>&1
 $P $E/beat_suite.py --dataset finedance --tag _cmp_v5_rootrel --root_relative --tempo_null --fd_models $FD > $L/beat_fd_rootrel.log 2>&1
 $P $E/beat_suite.py --dataset finedance --tag _cmp_v5_placebo --tempo_null --fd_models critic_v5=mace_test_$R placebo=mace_test_${R}_placebo > $L/beat_placebo.log 2>&1
