@@ -19,7 +19,7 @@ SIGMA = 2  # Gaussian low-pass of the joints (frames), as the guidance
 CKPT = os.path.join(HERE, 'data', 'critic', 'mmc_dance_critic.pt')
 
 
-def load_critic(device='cuda', path=None):
+def load_critic(device='cuda' if torch.cuda.is_available() else 'cpu', path=None):
     """Frozen MMC critic (critic4.Critic4); comma-separated paths give critic4.Ensemble (mean score)."""
     from critic4 import Critic4, Ensemble
     if path and ',' in path:

@@ -30,8 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.getcwd())
 OUT = os.path.join(HERE, 'results', 'fsr_table.json')
-FD = {'real': None, 'released': 'mace_test', 'ours': 'mace_test_mask2s_guide10_s0.003'}
-MOT = {'real': None, 'released': 'mace', 'ours': 'mace_local2s_guide_s0.003'}
+FD = {'real': None, 'released': 'mace_test', 'ours': 'mace_test_mmc'}
+MOT = {'real': None, 'released': 'mace', 'ours': 'mace_mmc'}
 SMPL_FEET = (7, 8, 10, 11)       # l ankle, r ankle, l toe, r toe
 BODY_FEET = (15, 19, 16, 20)     # BVH LeftFoot, RightFoot, LeftToeBase, RightToeBase
 

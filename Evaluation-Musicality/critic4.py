@@ -234,7 +234,7 @@ def negatives(pos, mask, song, nb, kd, kw, ko, rng, gen=None):
 def train(args):
     from vis import SMPLSkeleton
     from model.musicality import pose_to_joints
-    dev = 'cuda'
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     pose, feats, song, normalizer = C.load_train(args.data)
     smpl = SMPLSkeleton(dev)
     n_songs = song.max() + 1

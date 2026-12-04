@@ -42,12 +42,9 @@ N_SEEDS = int(sys.argv[sys.argv.index('--seeds') + 1]) if '--seeds' in sys.argv 
 MODELS = {   # label -> data dir (FineDance test generations, 84 slices)
     'MACE released': 'mace_test',
     'MACE mask2s': 'mace_test_local2s',
-    'Ours final': 'mace_test_mask2s_guide10_s0.003_foot10_frz',
     'MMC-Dance (no gain)': 'mace_test_mmc_nogain',
     'MMC-Dance': 'mace_test_mmc',
-    'Ours mask + guidance': 'mace_test_mask2s_guide10_s0.003',
-    'Ours + foot term': 'mace_test_mask2s_guide10_s0.003_foot10_10seeds',
-    'Abl - mask': 'mace_test_abl_nomask', 'Abl - critic': 'mace_test_abl_nocritic', 'Abl - foot': 'mace_test_abl_nofoot', 'Abl - frozen root': 'mace_test_abl_nofrz',
+    'MMC-Dance (no mask)': 'mace_test_abl_nomask', 'MMC-Dance (no critic)': 'mace_test_abl_nocritic', 'MMC-Dance (no foot)': 'mace_test_abl_nofoot', 'MMC-Dance (no frozen root)': 'mace_test_abl_nofrz',
 }
 # --models 'A,B,...' keeps only those labels (e.g. the main-table rows at 10 seeds, since the ablation dirs hold one seed);
 # --tag X appends X to the output name so the full-model files are not overwritten.
@@ -124,7 +121,7 @@ def main():
     res['Real dance']['q_wilcoxon'] = res['Real dance']['p_wilcoxon']
 
     paired = {}
-    for a, b in (('MMC-Dance (no gain)', 'MACE released'), ('Ours final', 'MACE released'), ('MMC-Dance (no gain)', 'Ours final')):
+    for a, b in (('MMC-Dance', 'MACE released'), ('MMC-Dance (no gain)', 'MACE released'), ('MMC-Dance', 'MMC-Dance (no gain)')):
         if a in per and b in per:
             dd = per[a]['delta'] - per[b]['delta']
             paired[f'{a} - {b}'] = {'diff': float(dd.mean()), 'ci': boot_ci(dd, rng), 'p_perm': signflip_p(dd, rng),

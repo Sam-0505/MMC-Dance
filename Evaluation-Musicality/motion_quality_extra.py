@@ -31,6 +31,7 @@ sys.path.insert(0, os.getcwd())
 from model.metric import SMPLSkeleton, calculate_avg_distance  # noqa: E402
 
 FPS = 30
+DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 FEET = (7, 8, 10, 11)  # ankles, toes
 MODELS = {'released': 'mace_test', 'mask_2s': 'mace_test_local2s', 'mask_4s': 'mace_test_local4s',
           'stitched': 'mace_test_stitched'}
@@ -51,13 +52,13 @@ def yup_to_zup(q, pos):
 
 
 def real_joints(names):
-    smpl = SMPLSkeleton('cuda')
+    smpl = SMPLSkeleton(DEV)
     out = []
     for n in names:
         m = pickle.load(open(f'data/test/motions_sliced/{n}.pkl', 'rb'))
         q, pos = yup_to_zup(m['q'], m['pos'])
-        q = torch.as_tensor(q, device='cuda').reshape(1, -1, 24, 3)
-        out.append(smpl.forward(q, torch.as_tensor(pos, device='cuda')[None]).cpu().numpy()[0])
+        q = torch.as_tensor(q, device=DEV).reshape(1, -1, 24, 3)
+        out.append(smpl.forward(q, torch.as_tensor(pos, device=DEV)[None]).cpu().numpy()[0])
     return np.stack(out).astype(np.float32)
 
 
@@ -116,7 +117,7 @@ def main():
     names = json.load(open(os.path.join(HERE, 'data', 'mace_test', 'names.json')))['names']
     song = np.array([n.split('_')[0] for n in names])
     songs = np.unique(song)
-    metric = Metric('./data/test', torch.device('cuda'))
+    metric = Metric('./data/test', torch.device(DEV))
     per_song = lambda x: np.array([np.nanmean(x[song == s]) for s in songs])  # noqa: E731
     res, songwise = {}, {}
     AM = json.load(open(os.path.join(HERE, 'results', 'authors_metrics.json')))

@@ -28,7 +28,7 @@ from critic import BEAT_COL, load_critic  # noqa: E402
 from tmd_beat_metrics import signflip  # noqa: E402
 
 N_NULL = 12
-SETS = {'released': 'mace_test', 'mask': 'mace_test_local2s', 'final': 'mace_test_mask2s_guide10_s0.003_foot10_frz'}
+SETS = {'released': 'mace_test', 'mask': 'mace_test_local2s', 'mmc': 'mace_test_mmc'}
 
 
 def main():

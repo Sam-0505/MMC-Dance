@@ -35,6 +35,7 @@ import sys
 
 import numpy as np
 import torch
+DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -111,13 +112,13 @@ def prepare():
     from accent_overlap import full_music
     from finedance_common import release_joints
     from model.metric import SMPLSkeleton
-    smpl = SMPLSkeleton('cuda')
+    smpl = SMPLSkeleton(DEV)
     out = {'songs': [], 'genres': [], 'feats': [], 'treble': [], 'real_energy': []}
     for s in songs():
         T = usable_length(s)
         f = baseline_features(f'data/test/wavs/{s}.wav')[:T].astype(np.float32)
         tr = np.asarray(full_music(f'data/test/wavs/{s}.wav')['treble'][:T], dtype=np.float32)
-        j = torch.as_tensor(np.asarray(release_joints(s, smpl, 'cuda'))[:T], dtype=torch.float32)
+        j = torch.as_tensor(np.asarray(release_joints(s, smpl, DEV))[:T], dtype=torch.float32)
         assert len(f) == len(tr) == len(j) == T, (s, len(f), len(tr), len(j), T)
         with open(f'data/test/label/{s}.json') as fh:
             out['genres'].append(json.load(fh)['style2'])

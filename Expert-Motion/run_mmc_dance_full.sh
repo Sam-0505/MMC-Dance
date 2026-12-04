@@ -1,14 +1,13 @@
 #!/bin/bash
 # MMC-Dance full run (2026-11-08): mask +-2 s + MMC critic guidance + foot term + frozen root rotation, FineDance 10 seeds,
-# placebo 5 seeds, Motorica 3 seeds (as the final model), then beat locking (world and root-relative joints), foot sliding and
-# the critic's own score, compared with released / mask / final (formula) / EDGE / Lodge / Bailando / Lodge+our guidance.
+# placebo 5 seeds, Motorica 3 seeds (3 seeds), then beat locking (world and root-relative joints), foot sliding and
+# the critic's own score, compared with released and the mask-only model.
 # Overwrites the 1-seed run's outputs (seed 0 is identical). Logs: logs/mmc_dance_full/.
 cd "$(dirname "$0")"
 E=../Evaluation-Musicality
 P=.venv/bin/python
 L=logs/mmc_dance_full; mkdir -p $L
 CK=$E/data/critic/mmc_dance_critic.pt
-FINAL=mace_test_mask2s_guide10_s0.003_foot10_frz
 log() { echo "$(date +%T) $*" >> $L/status.log; }
 FLAGS="--local_attn 2 --lock_foot 10 --lock_freeze_root --critic_guide --critic_ckpt $CK"
 R=mmc_nogain
@@ -23,8 +22,8 @@ $P $E/gen_mace_motorica.py --seeds 3 --local_attn 2 --lock_guide 0.003 --lock_fo
   --critic_ckpt $CK --out_name $M > $L/gen_mot.log 2>&1 || log "gen motorica failed"
 log "generated Motorica"
 
-FD="mask_2s=mace_test_local2s final=$FINAL mmc_dance=mace_test_$R"
-MOT="mask_2s=mace_local2s final=mace_local2s_guide_s0.003_foot10_frz mmc_dance=$M"
+FD="mask_2s=mace_test_local2s mmc_dance=mace_test_$R"
+MOT="mask_2s=mace_local2s mmc_dance=$M"
 $P $E/beat_suite.py --dataset finedance --tag _cmp_v5 --tempo_null --fd_models $FD > $L/beat_fd.log 2>&1
 $P $E/beat_suite.py --dataset finedance --tag _cmp_v5_rootrel --root_relative --tempo_null --fd_models $FD > $L/beat_fd_rootrel.log 2>&1
 $P $E/beat_suite.py --dataset finedance --tag _cmp_v5_placebo --tempo_null --fd_models mmc_dance=mace_test_$R placebo=mace_test_${R}_placebo > $L/beat_placebo.log 2>&1
@@ -34,5 +33,5 @@ log "beat scored"
 $P $E/authors_metrics.py --mace_dir $E/data/mace_test_$R --out $E/results/authors_metrics_mmc.json > $L/authors.log 2>&1
 $P $E/fsr_table.py --tag _cmp_v5_fd --fd $FD > $L/fsr_fd.log 2>&1
 $P $E/fsr_table.py --tag _cmp_v5_mot --mot $MOT > $L/fsr_mot.log 2>&1
-$P $E/critic_gate4.py --critic $CK --tag _v5_guided10 --sets final=$FINAL mmc_dance=mace_test_$R > $L/critic_on_guided.log 2>&1
+$P $E/critic_gate4.py --critic $CK --tag _v5_guided10 --sets mmc_dance=mace_test_$R > $L/critic_on_guided.log 2>&1
 log "ALL DONE"
