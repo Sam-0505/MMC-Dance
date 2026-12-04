@@ -5,7 +5,11 @@ lock_models_{finedance_10seed,motorica_3seed}_{rescaled,raw}.json and validity_r
 q = Benjamini-Hochberg over the PRIMARY tests of the table (Loud and Lock with the rescaled null, every dataset row);
 the raw-null Lock rows (the raw null credits following the tempo) are a diagnostic: kept in validity_table.json, not in the .md.
 
-    python3 Evaluation-Musicality/validity_table.py   # writes results/validity_table.md and .json
+    python3 Evaluation-Musicality/validity_table.py
+
+Also writes separate paper tables (Markdown and LaTeX): validity_table_real
+(real dance on three datasets) and validity_table_finedance (real vs MACE).
+validity_table_paper combines those two tables; diagnostic outputs retain raw-null rows.
 """
 import json
 import os
@@ -85,18 +89,10 @@ with open(os.path.join(HERE, 'results', 'validity_table.json'), 'w') as f:
 print(md)
 
 
-# ---------------------------------------------------------------- paper layout: sections BPL (Lock) and IMC (Loud)
-mace = {'FineDance': {'Loud': R('loud_models_10seed.json')['results']['MACE released'],
-                      'Lock': R('lock_models_finedance_10seed_rescaled.json')['results']['MACE released']}}
-# Motorica MACE rows removed: MACE is trained on FineDance, Motorica is out of its domain
+# ---------------------------------------------------------------- paper layouts: validation and model diagnosis
+mace = {'Loud': R('loud_models_10seed.json')['results']['MACE released'],
+        'Lock': R('lock_models_finedance_10seed_rescaled.json')['results']['MACE released']}
 SECTIONS = [('Beat-Phase Locking (BPL)', 'Lock', lambda d: d[4]), ('Intensity--Motion Coupling (IMC)', 'Loud', lambda d: d[3])]
-paper = []   # (section, dataset, source, r)
-for sec, metric, pick in SECTIONS:
-    for d in DATASETS:
-        name = d[0].replace(' (clips >= 16 s)', '')
-        paper.append((sec, name, 'Real Dance', pick(d)))
-        if name in mace:
-            paper.append((sec, name, 'MACE-Dance', mace[name][metric]))
 
 
 def p4(p):
@@ -108,28 +104,77 @@ def cells(r):
             f"[{r['delta_ci'][0]:+.3f}, {r['delta_ci'][1]:+.3f}]", p4(r['p_perm']), 'Yes' if r['p_perm'] < 0.05 else 'No']
 
 
-head = ['Dataset', 'Motion source', 'Original', 'Mismatched', 'Δ', '95% CI', 'p', 'Advantage detected?']
-md_l = ['| ' + ' | '.join(head) + ' |', '|---|---|---:|---:|---:|---:|---:|:---:|']
-tex = [r'\begin{tabular}{llrrrrrc}', r'\toprule',
-       r'Dataset & Motion source & Original & Mismatched & $\Delta$ & 95\% CI & $p$ & \shortstack{Advantage\\detected?} \\']
-prev_sec = prev_ds = None
-for sec, ds, src, r in paper:
-    if sec != prev_sec:
-        md_l.append(f'| **{sec.replace("--", "–")}** | | | | | | | |')
-        tex += [r'\midrule', rf'\multicolumn{{8}}{{l}}{{\textbf{{{sec}}}}} \\', r'\midrule']
-        prev_sec = sec
-        prev_ds = None
-    c = cells(r)
-    md_l.append(f"| {ds if ds != prev_ds else ''} | {src} | " + ' | '.join(c) + ' |')
-    tc = [c[0], c[1], c[2], c[3].replace('[', '[').replace('+', '+'), c[4].replace('<', '$<$'), c[5]]
-    tex.append(f"{ds if ds != prev_ds else ''} & {src} & " + ' & '.join(tc) + r' \\')
-    prev_ds = ds
-tex += [r'\bottomrule', r'\end{tabular}']
-note = ('Original = own music, Mismatched = mean over 3 tempo-matched wrong songs, Δ = Original − Mismatched, p = one-sided '
-        'sign-flip permutation test of Δ > 0 (10,000), Advantage detected = p < 0.05. Units: songs (FineDance 19), pieces '
-        '(Motorica 52, AIST++ 70 = 60 basic + 10 advanced). BPL trim: 4 s each end; '
-        'AIST++ pools the 60 basic dances (7–12 s, too short for 4 s: trimmed 1 s) and the 10 advanced ones (4 s). MACE-Dance rows: FineDance only (10 seeds), the dataset MACE was trained on; '
-        'Motorica and AIST++ are out of its domain.')
-open(os.path.join(HERE, 'results', 'validity_table_paper.md'), 'w').write('\n'.join(md_l) + '\n\n' + note + '\n')
-open(os.path.join(HERE, 'results', 'validity_table_paper.tex'), 'w').write('\n'.join(tex) + '\n')
-print('\n'.join(md_l))
+COMMON_CAPTION = (
+    r'Original and mismatched scores are averaged over evaluation units; $\Delta$ is their paired difference '
+    r'with a 95\% unit-bootstrap confidence interval. $p$ is the unadjusted one-sided sign-flip permutation '
+    r'value for $\Delta>0$ (10,000 permutations). \textbf{Advantage detected?}: \textbf{Yes} for $p<0.05$, '
+    r'\textbf{No} for $p\geq0.05$ (insufficient evidence of an advantage). '
+    r'BPL uses mean-tempo-rescaled mismatched beat grids.'
+)
+
+
+def paper_table(first_column, panels, caption, label):
+    """Render one complete float and its Markdown companion from saved results."""
+    head = [first_column, 'Original', 'Mismatched', 'Δ', '95% CI', 'p', 'Advantage detected?']
+    md = ['| ' + ' | '.join(head) + ' |', '|---|---:|---:|---:|---:|---:|:---:|']
+    tex = [r'\begin{table*}[t]', r'    \centering',
+           r'    \caption{' + caption + '}', r'    \label{' + label + '}',
+           r'    \begin{tabular}{lrrrrrc}', r'        \toprule',
+           first_column + r' & Original & Mismatched & $\Delta$ & 95\% CI & $p$ & \shortstack{Advantage\\detected?} \\']
+    for section, entries in panels:
+        md.append('| **' + section.replace('--', '–') + '** | | | | | | |')
+        tex += [r'        \midrule', r'        \multicolumn{7}{l}{\textbf{' + section + r'}} \\']
+        for name, result in entries:
+            c = cells(result)
+            md.append('| ' + name + ' | ' + ' | '.join(c) + ' |')
+            tc = [c[0], c[1], '$' + c[2] + '$', '$' + c[3].replace(', ', r',\,') + '$', c[4], c[5]]
+            tex.append('        ' + name + ' & ' + ' & '.join(tc) + r' \\')
+    tex += [r'        \bottomrule', r'    \end{tabular}', r'\end{table*}']
+    return '\n'.join(md) + '\n', '\n'.join(tex) + '\n'
+
+
+real_panels = [(sec, [(d[0].replace(' (clips >= 16 s)', ''), pick(d)) for d in DATASETS])
+               for sec, _, pick in SECTIONS]
+fd_panels = [(sec, [('Real Dance', pick(DATASETS[0])), ('MACE-Dance', mace[metric])])
+             for sec, metric, pick in SECTIONS]
+real_caption = (
+    r'Music specificity of real dance across three datasets. Units are 19 FineDance songs, 52 Motorica music pieces, '
+    r'70 AIST++ evaluation groups (60 basic and 10 advanced). '
+    + COMMON_CAPTION
+    + r' For BPL, each clip is trimmed by four seconds at each end, except AIST++ basic dances, which use one second. '
+    r'AIST++ groups are defined by music piece and choreography subset.'
+)
+fd_caption = (
+    r'Music specificity of real dance and released MACE-Dance on FineDance. Both sources use the same mismatched '
+    r'music, with ten generated samples per clip for MACE-Dance and aggregation over 19 songs. '
+    + COMMON_CAPTION
+    + r' BPL trims four seconds at each end.'
+)
+tables = [
+    ('validity_table_real', 'Real dance across three datasets', real_panels, real_caption, 'tab:coupling_validation'),
+    ('validity_table_finedance', 'Real Dance vs. MACE-Dance on FineDance', fd_panels, fd_caption, 'tab:coupling_finedance'),
+]
+combined_md, combined_tex = [], []
+for stem, title, panels, caption, label in tables:
+    md_table, tex_table = paper_table('Dataset' if stem.endswith('_real') else 'Motion source', panels, caption, label)
+    note = ('Original = own music; Mismatched = mean over three tempo-matched other pieces; '
+            'Δ = Original − Mismatched. p is the unadjusted one-sided sign-flip permutation value '
+            '(10,000 permutations). Yes: p < 0.05; No: p ≥ 0.05, insufficient evidence of an advantage. '
+            'BPL uses mean-tempo-rescaled mismatched grids. ')
+    note += ('Units: 19 FineDance songs, 52 Motorica pieces, 70 AIST++ evaluation groups (60 basic and 10 advanced). '
+             'BPL trims four seconds at each end except AIST++ basic dances, which use one second. '
+             'AIST++ groups are defined by music piece and choreography subset.' if stem.endswith('_real')
+             else 'FineDance only: 19 songs, Real Dance first, MACE-Dance second; ten generated samples per clip. '
+             'BPL trims four seconds at each end.')
+    md_text = '# ' + title + '\n\n' + md_table + '\n' + note + '\n'
+    with open(os.path.join(HERE, 'results', stem + '.md'), 'w') as f:
+        f.write(md_text)
+    with open(os.path.join(HERE, 'results', stem + '.tex'), 'w') as f:
+        f.write(tex_table)
+    combined_md.append(md_text)
+    combined_tex.append(tex_table)
+    print(md_text)
+with open(os.path.join(HERE, 'results', 'validity_table_paper.md'), 'w') as f:
+    f.write('\n'.join(combined_md))
+with open(os.path.join(HERE, 'results', 'validity_table_paper.tex'), 'w') as f:
+    f.write('\n'.join(combined_tex))

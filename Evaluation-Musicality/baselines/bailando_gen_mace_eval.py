@@ -41,7 +41,7 @@ from easydict import EasyDict  # noqa: E402
 import models  # noqa: E402
 from extractor import FeatureExtractor  # noqa: E402
 
-DATA = "/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data"
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
 SETS = {
     "finedance": dict(wav=os.path.join(DATA, "finedance_test_wav"), out=os.path.join(DATA, "mace_test_bailando"),
                       seeds=10, names=os.path.join(DATA, "mace_test", "names.json")),

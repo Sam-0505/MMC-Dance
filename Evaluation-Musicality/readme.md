@@ -377,3 +377,41 @@ The same matrix over FineDance's own `style1` labels, set by the dataset authors
 - A test of the two groups ({Street, Mix} vs {Classic, Folk}) would still be chosen after seeing these matrices, so it would not be an independent test.
 
 Figure: `results/figures/genre_matrix_finedance_style1.png`.
+
+## Audio-only RMS proxy study on FineDance (2026-11-12, `rms_proxy_study.py`)
+
+User-requested comparison of RMS with HPSS percussive RMS and treble spectral flux
+(6.4–12.8 kHz). No motion or Motorica is used. Pool: the existing 150 non-test music
+pieces plus 19 test songs, with duplicate non-test recordings represented once.
+Song 130 is included because its motion/audio length mismatch does not affect an
+audio-only study. The analysis covers 169 pieces and 1,074 overlapping 34-second
+windows (17-second stride); no silent windows or constant-feature comparisons were
+excluded. Average coefficients over windows within a piece, then give pieces equal
+weight. Bootstrap 95% intervals resample pieces (10,000 draws, seed 0).
+
+Primary: zero lag, identical Gaussian sigma=15 frames for every feature (the IMC
+timescale). Faster sigma=2 and unsmoothed controls are reported without selecting
+the most favorable scale. Percussive RMS is not onset-attack percussiveness.
+
+| RMS vs | Mean Pearson [95% CI] | Mean Spearman [95% CI] |
+|---|---|---|
+| Percussive RMS | .621 [.586, .655] | .556 [.518, .594] |
+| Treble spectral flux | .364 [.322, .404] | .315 [.275, .354] |
+
+- The 19-song test subset gives the same pattern: Pearson .638 for percussion and
+  .375 for treble; the 150 non-test pieces give .619 and .362.
+- At faster/unsmoothed scales, RMS–treble Pearson falls to .202/.137; the
+  RMS–percussion association remains .629/.641.
+- RMS shares substantial but incomplete variation with percussive energy, and
+  less with treble spectral changes. These results do not justify describing RMS
+  as a general replacement for both descriptors. Use it as an interpretable
+  acoustic-intensity measure; describe feature overlap with the coefficients.
+- This analysis concerns acoustic features only; it does not establish how well
+  RMS measures motion coupling or perceived musicality. Pulse clarity, tempo,
+  spectral centroid, and attack sharpness were not analyzed.
+
+Outputs: `results/rms_proxy_finedance.md`, `.json`, `_per_piece.csv`, `.png`, `.svg`.
+The JSON stores window and piece coefficients, settings, exclusions, and provenance
+hashes. Reproduce with `Expert-Motion/.venv/bin/python Evaluation-Musicality/rms_proxy_study.py`
+from the repository root. Feature extraction and analysis took about 124 seconds
+with four CPU workers; features are cached for repeat analysis.

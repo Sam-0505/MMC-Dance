@@ -42,7 +42,7 @@ from utils.load_model import load_model  # noqa: E402
 from utils.utils import seed_everything  # noqa: E402
 import essentia.standard  # noqa: E402
 
-DATA = "/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data"
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
 SETS = {
     "finedance": dict(wav=os.path.join(DATA, "finedance_test_wav"), out=os.path.join(DATA, "mace_test_mega"),
                       seeds=10, names=os.path.join(DATA, "mace_test", "names.json")),

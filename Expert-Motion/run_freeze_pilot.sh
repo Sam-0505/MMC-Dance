@@ -24,7 +24,7 @@ $P $E/tmd_bench_table.py --tag _freeze_pilot --fd foot=mace_test_$BASE foot_frz3
   foot_frz5=mace_test_mask2s_guide10_s0.005_foot10_frz > $L/tmd.log 2>&1
 $P $E/rotation_jitter.py --tag _freeze_pilot --seeds 3 --fd released=mace_test mask_guide=mace_test_mask2s_guide10_s0.003 \
   foot=mace_test_$BASE foot_frz3=mace_test_mask2s_guide10_s0.003_foot10_frz foot_frz5=mace_test_mask2s_guide10_s0.005_foot10_frz > $L/jitter.log 2>&1
-FF=/home/sam0505/Documents/Code/MACE-Dance/Motion-Projector/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+FF=../Motion-Projector/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
 $P $E/render_fix_compare.py --ffmpeg $FF --oneshot_label 'MACE released' --extra $E/data/mace_test_$BASE 'Mask + guide + foot' \
   --fixed_dir $E/data/mace_test_mask2s_guide10_s0.003_foot10_frz --fixed_label '+ root rotation frozen' \
   --suffix real_released_foot_frozen > $L/videos.log 2>&1

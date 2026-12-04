@@ -60,7 +60,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LODGE = '/home/sam0505/Documents/Code/dance_baselines/LODGE'
-EXPERT = '/home/sam0505/Documents/Code/MACE-Dance/Expert-Motion'
+EXPERT = os.path.join(os.path.dirname(HERE), '..', 'Expert-Motion')
 DATA = os.path.join(os.path.dirname(HERE), 'data')
 sys.path.insert(0, HERE)
 import lodge_gen_finedance as base  # noqa: E402  (shared: models, padding, FK, root fix)

@@ -7,7 +7,7 @@ MEGADance is deterministic (arg-max codes), so one dance per slice. The regenera
 stored finedance_out/*.npy (max error must be tiny).
 
     cd /home/sam0505/Documents/Code/dance_baselines/MEGADance
-    .venv/bin/python /home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/baselines/mega_rot_export.py
+    .venv/bin/python <MACE-Dance>/Evaluation-Musicality/baselines/mega_rot_export.py
 
 Writes Evaluation-Musicality/data/rot_export/mega_native.npz: trans (84, 1020, 3), p6 (84, 1020, 144).
 """
@@ -18,11 +18,12 @@ import time
 import numpy as np
 import torch
 
+EVAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEGA = '/home/sam0505/Documents/Code/dance_baselines/MEGADance'
 sys.path.insert(0, MEGA)
 import gen_mace_eval as g  # noqa: E402  (chdir's to the MEGADance root)
 
-OUT = '/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data/rot_export/mega_native.npz'
+OUT = os.path.join(EVAL, 'data', 'rot_export', 'mega_native.npz')
 
 
 @torch.no_grad()

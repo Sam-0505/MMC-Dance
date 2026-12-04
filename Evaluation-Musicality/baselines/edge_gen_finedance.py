@@ -51,7 +51,7 @@ from data.slice import slice_audio  # noqa: E402
 from data.audio_extraction.jukebox_features import extract as juke_extract  # noqa: E402
 from test import stringintkey  # noqa: E402
 
-MOT = "/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data"
+MOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
 WAV_DIR = os.path.join(MOT, "finedance_test_wav")
 OUT_DIR = os.path.join(MOT, "mace_test_edge")
 WORK = os.path.join(ROOT, "finedance_out")

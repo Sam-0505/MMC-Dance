@@ -1,7 +1,9 @@
 """Sanity checks for the Lodge Motorica joints (run after gen_motorica.py --stage joints, both variants)."""
+import os
+
 import numpy as np
 
-M = '/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data/motorica'
+M = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'motorica')
 RAW = '/home/sam0505/Documents/Code/dance_baselines/LODGE/motorica_work/raw'
 
 

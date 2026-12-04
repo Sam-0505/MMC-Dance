@@ -1,19 +1,39 @@
-\begin{tabular}{llrrrrrc}
-\toprule
-Dataset & Motion source & Original & Mismatched & $\Delta$ & 95\% CI & $p$ & \shortstack{Advantage\\detected?} \\
-\midrule
-\multicolumn{8}{l}{\textbf{Beat-Phase Locking (BPL)}} \\
-\midrule
-FineDance & Real Dance & 0.459 & 0.420 & +0.039 & [+0.013, +0.065] & 0.0063 & Yes \\
- & MACE-Dance & 0.304 & 0.305 & -0.001 & [-0.006, +0.004] & 0.6426 & No \\
-Motorica & Real Dance & 0.420 & 0.384 & +0.037 & [+0.018, +0.055] & 0.0002 & Yes \\
-AIST++ & Real Dance & 0.759 & 0.751 & +0.009 & [+0.003, +0.015] & 0.0024 & Yes \\
-\midrule
-\multicolumn{8}{l}{\textbf{Intensity--Motion Coupling (IMC)}} \\
-\midrule
-FineDance & Real Dance & 0.219 & 0.092 & +0.127 & [+0.013, +0.229] & 0.0192 & Yes \\
- & MACE-Dance & 0.055 & 0.057 & -0.001 & [-0.040, +0.037] & 0.5278 & No \\
-Motorica & Real Dance & 0.180 & 0.011 & +0.169 & [+0.125, +0.214] & 0.0001 & Yes \\
-AIST++ & Real Dance & 0.027 & 0.072 & -0.045 & [-0.114, +0.024] & 0.8926 & No \\
-\bottomrule
-\end{tabular}
+\begin{table*}[t]
+    \centering
+    \caption{Music specificity of real dance across three datasets. Units are 19 FineDance songs, 52 Motorica music pieces, 70 AIST++ evaluation groups (60 basic and 10 advanced). Original and mismatched scores are averaged over evaluation units; $\Delta$ is their paired difference with a 95\% unit-bootstrap confidence interval. $p$ is the unadjusted one-sided sign-flip permutation value for $\Delta>0$ (10,000 permutations). \textbf{Advantage detected?}: \textbf{Yes} for $p<0.05$, \textbf{No} for $p\geq0.05$ (insufficient evidence of an advantage). BPL uses mean-tempo-rescaled mismatched beat grids. For BPL, each clip is trimmed by four seconds at each end, except AIST++ basic dances, which use one second. AIST++ groups are defined by music piece and choreography subset.}
+    \label{tab:coupling_validation}
+    \begin{tabular}{lrrrrrc}
+        \toprule
+Dataset & Original & Mismatched & $\Delta$ & 95\% CI & $p$ & \shortstack{Advantage\\detected?} \\
+        \midrule
+        \multicolumn{7}{l}{\textbf{Beat-Phase Locking (BPL)}} \\
+        FineDance & 0.459 & 0.420 & $+0.039$ & $[+0.013,\,+0.065]$ & 0.0063 & Yes \\
+        Motorica & 0.420 & 0.384 & $+0.037$ & $[+0.018,\,+0.055]$ & 0.0002 & Yes \\
+        AIST++ & 0.759 & 0.751 & $+0.009$ & $[+0.003,\,+0.015]$ & 0.0024 & Yes \\
+        \midrule
+        \multicolumn{7}{l}{\textbf{Intensity--Motion Coupling (IMC)}} \\
+        FineDance & 0.219 & 0.092 & $+0.127$ & $[+0.013,\,+0.229]$ & 0.0192 & Yes \\
+        Motorica & 0.180 & 0.011 & $+0.169$ & $[+0.125,\,+0.214]$ & 0.0001 & Yes \\
+        AIST++ & 0.027 & 0.072 & $-0.045$ & $[-0.114,\,+0.024]$ & 0.8926 & No \\
+        \bottomrule
+    \end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+    \centering
+    \caption{Music specificity of real dance and released MACE-Dance on FineDance. Both sources use the same mismatched music, with ten generated samples per clip for MACE-Dance and aggregation over 19 songs. Original and mismatched scores are averaged over evaluation units; $\Delta$ is their paired difference with a 95\% unit-bootstrap confidence interval. $p$ is the unadjusted one-sided sign-flip permutation value for $\Delta>0$ (10,000 permutations). \textbf{Advantage detected?}: \textbf{Yes} for $p<0.05$, \textbf{No} for $p\geq0.05$ (insufficient evidence of an advantage). BPL uses mean-tempo-rescaled mismatched beat grids. BPL trims four seconds at each end.}
+    \label{tab:coupling_finedance}
+    \begin{tabular}{lrrrrrc}
+        \toprule
+Motion source & Original & Mismatched & $\Delta$ & 95\% CI & $p$ & \shortstack{Advantage\\detected?} \\
+        \midrule
+        \multicolumn{7}{l}{\textbf{Beat-Phase Locking (BPL)}} \\
+        Real Dance & 0.459 & 0.420 & $+0.039$ & $[+0.013,\,+0.065]$ & 0.0063 & Yes \\
+        MACE-Dance & 0.304 & 0.305 & $-0.001$ & $[-0.006,\,+0.004]$ & 0.6426 & No \\
+        \midrule
+        \multicolumn{7}{l}{\textbf{Intensity--Motion Coupling (IMC)}} \\
+        Real Dance & 0.219 & 0.092 & $+0.127$ & $[+0.013,\,+0.229]$ & 0.0192 & Yes \\
+        MACE-Dance & 0.055 & 0.057 & $-0.001$ & $[-0.040,\,+0.037]$ & 0.5278 & No \\
+        \bottomrule
+    \end{tabular}
+\end{table*}

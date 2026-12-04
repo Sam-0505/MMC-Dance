@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-11-16T20:58:44.065152+00:00",
+  "nodes": {
+    "model_beatlock": {
+      "code_fingerprint": "32c26ad76040277828b81cd4546ae7874dc72ef7fab3ef4c9f2708c96ec89a3e",
+      "label": "beatlock.py",
+      "last": "2026-11-12T06:42:33.169428+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-12T06:42:33.169428+00:00",
+          "outcome": "useful",
+          "q": "Do you understand what problem I am solving?"
+        }
+      ],
+      "score": 0.899283341,
+      "source_file": "model/beatlock.py",
+      "status": "tentative",
+      "uses": 1
+    },
+    "model_musicality": {
+      "code_fingerprint": "4ee8f4eaa1d02fa1f5836c52127eeece94c17822be8aa74442cd36bcf3cc49d5",
+      "label": "musicality.py",
+      "last": "2026-11-16T02:53:38.789712+00:00",
+      "neg": 1,
+      "provenance": [
+        {
+          "date": "2026-11-12T06:42:33.169428+00:00",
+          "outcome": "useful",
+          "q": "Do you understand what problem I am solving?"
+        }
+      ],
+      "score": -0.083457027,
+      "source_file": "model/musicality.py",
+      "status": "contested",
+      "uses": 1,
+      "verdict": "dead end"
+    },
+    "readme_motion_expert": {
+      "code_fingerprint": "243afd76a100fff5650c39576fc95b0d50f57449a1559bc61db75dc3ce2e640c",
+      "label": "Motion Expert",
+      "last": "2026-11-12T06:42:33.169428+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-12T06:42:33.169428+00:00",
+          "outcome": "useful",
+          "q": "Do you understand what problem I am solving?"
+        }
+      ],
+      "score": 0.899283341,
+      "source_file": "readme.md",
+      "status": "tentative",
+      "uses": 1
+    }
+  },
+  "version": 1
+}

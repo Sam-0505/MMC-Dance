@@ -11,7 +11,7 @@ but it is what the classifier was trained on. We report both conventions ('euler
 Rodrigues); the one on which REAL dance is classified better is the one the classifier expects.
 
     cd /home/sam0505/Documents/Code/dance_baselines/MEGADance
-    .venv/bin/python /home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/genre_metric.py --seed 0
+    .venv/bin/python <MACE-Dance>/Evaluation-Musicality/genre_metric.py --seed 0
 """
 import argparse
 import json

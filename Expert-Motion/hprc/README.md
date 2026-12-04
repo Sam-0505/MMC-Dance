@@ -21,7 +21,7 @@ resolves; install on the cluster itself is untested). `--arch edge` needs no Mam
 ## Copy (from this machine)
 
 ```bash
-rsync -avh --progress --exclude /runs --exclude /eval --exclude /wandb --exclude /logs --exclude /.venv --exclude /graphify-out --exclude __pycache__ --exclude /data/test --exclude '/data/dataset_backups/processed_*' --exclude '/data/dataset_backups/*.npz' /home/sam0505/Documents/Code/MACE-Dance/Expert-Motion/ <netid>@grace.hprc.tamu.edu:/scratch/user/<netid>/edge_fd/
+rsync -avh --progress --exclude /runs --exclude /eval --exclude /wandb --exclude /logs --exclude /.venv --exclude /graphify-out --exclude __pycache__ --exclude /data/test --exclude '/data/dataset_backups/processed_*' --exclude '/data/dataset_backups/*.npz' <MACE-Dance>/Expert-Motion/ <netid>@grace.hprc.tamu.edu:/scratch/user/<netid>/edge_fd/
 ```
 
 Runs from any directory (absolute source path, excludes anchored to the top level; keep the trailing `/` on the source).

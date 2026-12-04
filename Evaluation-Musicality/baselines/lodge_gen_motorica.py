@@ -34,7 +34,7 @@ import types
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MOTORICA = '/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data/motorica'
+MOTORICA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'motorica')
 WAV_DIR = os.path.join(MOTORICA, 'slices_wav')
 OUT_DIR = os.path.join(MOTORICA, 'lodge')                     # root x/z continuity fix (default)
 OUT_DIR_OFFICIAL = os.path.join(MOTORICA, 'lodge_official')   # plain official concatenation (--no_fix_root)

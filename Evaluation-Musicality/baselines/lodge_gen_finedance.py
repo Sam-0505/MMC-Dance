@@ -35,7 +35,7 @@ import types
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MOTORICA = '/home/sam0505/Documents/Code/MACE-Dance/Evaluation-Musicality/data'
+MOTORICA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
 WAV_DIR = os.path.join(MOTORICA, 'finedance_test_wav')
 OUT_DIR = os.path.join(MOTORICA, 'mace_test_lodge')
 OUT_DIR_OFFICIAL = os.path.join(MOTORICA, 'mace_test_lodge_official')
