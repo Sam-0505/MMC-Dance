@@ -1,6 +1,6 @@
-"""Plain pink mannequin version of the lock 161_slice2 comparison (2026-11-09): real | MACE released | ours (critic v5 + gain),
+"""Plain pink mannequin version of the lock 161_slice2 comparison (2026-11-09): real | MACE released | ours (MMC-Dance),
 seed 6, 5.0-15.0 s of the clip at 30 fps, with the song. Same motions, scores, beat grid and graph as
-lock_161_slice2_lock_real_released_critic_v5_gain.mp4 (render_fix_compare.py --examples lock); each figure carries the beat
+lock_161_slice2_lock_real_released_mmc_dance_gain.mp4 (render_fix_compare.py --examples lock); each figure carries the beat
 lamp and the beat clock (each peak's place in its beat, arrow = mean phase) of that video. No Appearance Expert: the SMPL
 mesh of each motion is drawn directly as a featureless pink body.
 
@@ -33,10 +33,10 @@ SMPL = os.path.join(ROOT, 'Motion-Projector', 'models', 'smpl', 'SMPL_NEUTRAL_ch
 WAV = os.path.join(ROOT, 'Expert-Motion', 'data', 'test', 'wavs_sliced', '161_slice2.wav')
 N, SEED = '161_slice2', 6
 ONE_DIR = os.path.join(HERE, 'data', 'mace_test')
-OURS_DIR = os.path.join(HERE, 'data', 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10')
+OURS_DIR = os.path.join(HERE, 'data', 'mace_test_mmc')
 KEYS = ['real', 'oneshot', 'gain']
 FILES = {k: f'lock_{N}_{k}.pkl' for k in KEYS}
-LABELS = {'real': 'Real dancer (mocap)', 'oneshot': 'MACE released', 'gain': 'Ours: critic v5 + gain'}
+LABELS = {'real': 'Real dancer (mocap)', 'oneshot': 'MACE released', 'gain': 'MMC-Dance'}
 COLORS = {'real': 'tab:blue', 'oneshot': 'tab:orange', 'gain': 'tab:green'}
 START, NFR, FPS = 150, 300, 30  # 5.0-15.0 s
 PH = 800

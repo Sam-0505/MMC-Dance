@@ -1,13 +1,13 @@
-"""Dances for user-supplied songs: MACE-Dance released (oneshot) and MMC-Dance (critic v5 + gain), 10 seeds.
+"""Dances for user-supplied songs: MACE-Dance released (oneshot) and MMC-Dance (MMC-Dance), 10 seeds.
 
 Each song is decoded with ffmpeg, a 34 s segment starting PRE seconds before the requested start is cut (the lock metric trims 4 s at both
 ends, so the shown window starts at frame PRE*30 = the requested start), and EDGE's baseline features are computed on that segment
 (build_long_clips.baseline_features, the same extractor as the FineDance long clips). The custom slices are generated IN ONE BATCH with
 the 84 FineDance test slices, because ours' critic guidance contrasts each slice with the other songs in the batch (critic_groups);
 the settings are those of the evaluated runs (MACE released: MaceSampler.sample; ours: local attention 2 s, lock_guide 0.003, t_max 600,
-root-relative, foot 10 iters mu 0.1, frozen root rotation, critic v5, gain_ref 0.49, grad_smooth 0 = export_smpl_gain CANDIDATES[0]).
+root-relative, foot 10 iters mu 0.1, frozen root rotation, MMC critic, gain_ref 0.49, grad_smooth 0 = export_smpl_gain CANDIDATES[0]).
 MACE-Dance and MMC-Dance need a FineDance genre label; --genre sets it for every song. Needs the Motion Expert test data in Expert-Motion/data/test (run from Expert-Motion) and the critic
-checkpoint data/critic/critic_v5.pt (included in the repository; critic4.py retrains it).
+checkpoint data/critic/mmc_dance_critic.pt (included in the repository; critic4.py retrains it).
 
     cd Expert-Motion
     .venv/bin/python ../Evaluation-Musicality/gen_wild_songs.py --ffmpeg $FF --genre Choreography \

@@ -8,7 +8,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, 'results')
 DS = [('finedance', 'FineDance (19 songs)'), ('motorica', 'Motorica (52 pieces)')]
-MODELS = [('MACE', 'MACE-Dance', 'MACE released'), ('Ours (critic v5 + gain)', 'Ours', 'Ours critic v5 + gain')]
+MODELS = [('MACE', 'MACE-Dance', 'MACE released'), ('MMC-Dance', 'Ours', 'MMC-Dance')]
 
 ROWS = [
     ('Real', 'Real dance', 'reference'),

@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 SERIES = os.path.join(HERE, 'data', 'loud_strip')
 FPS = 30
 STORED = {'mace': os.path.join(HERE, 'data', 'mace_test', 'joints.npy'),
-          'ours': os.path.join(HERE, 'data', 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10', 'joints.npy')}
+          'ours': os.path.join(HERE, 'data', 'mace_test_mmc', 'joints.npy')}
 
 
 def series(a):
@@ -79,7 +79,7 @@ def render(a):
     nb = len(sel)
     files = {'oneshot': a.mace, 'gain': a.ours}
     ser = {'oneshot': S['mace'], 'gain': S['ours']}
-    labels = {'oneshot': 'MACE released', 'gain': 'Ours: critic v5 + gain'}
+    labels = {'oneshot': 'MACE released', 'gain': 'MMC-Dance'}
     CW, CH, LW, HD, GH, FT = 170, 294, 210, 100, 250, 60
     W = LW + nb * CW + 20
     canvas = Image.new('RGB', (W, HD + GH + 2 * CH + FT), 'white')

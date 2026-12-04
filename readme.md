@@ -43,7 +43,7 @@ python ../Evaluation-Musicality/gen_wild_songs.py --ffmpeg ffmpeg --genre Choreo
 python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
     --local_attn 2 --lock_guide 0.003 --lock_foot 10 --lock_freeze_root \
     --critic_guide --gain_ref 0.49 \
-    --critic_ckpt ../Evaluation-Musicality/data/critic/critic_v5.pt \
+    --critic_ckpt ../Evaluation-Musicality/data/critic/mmc_dance_critic.pt \
     --out_dir ../Evaluation-Musicality/data/mace_test_mmc
 ```
 
@@ -51,13 +51,13 @@ python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
 
 ### 2. Training the beat guidance
 
-The guidance comes from a small frozen beat-phase critic (`critic4.py`, v5: low capacity, 4 body-part speeds), trained on FineDance. The trained checkpoint is **included in the repository** (`Evaluation-Musicality/data/critic/critic_v5.pt`, 2 KB), so steps 1 and 3 work without training. To retrain it:
+The guidance comes from a small frozen beat-phase critic (`critic4.py`: low capacity, 4 body-part speeds), trained on FineDance. The trained checkpoint is **included in the repository** (`Evaluation-Musicality/data/critic/mmc_dance_critic.pt`, 2 KB), so steps 1 and 3 work without training. To retrain it:
 
 ```bash
-python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/critic_v5.pt
+python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/mmc_dance_critic.pt
 ```
 
-The sampler `mace_sampler.py` applies it with the ±2 s attention mask, the root-rotation gradient mask, the motion-dependent gain and the foot-contact correction. `Expert-Motion/run_critic_v5.sh` and `run_critic_v5_full.sh` chain training, generation and evaluation.
+The sampler `mace_sampler.py` applies it with the ±2 s attention mask, the root-rotation gradient mask, the motion-dependent gain and the foot-contact correction. `Expert-Motion/run_mmc_dance.sh` and `run_mmc_dance_full.sh` chain training, generation and evaluation.
 
 ### 3. Evaluating BPL and IMC
 
@@ -107,7 +107,7 @@ python -c "import py7zr; py7zr.SevenZipFile('Expert-Motion/Expert-Motion.7z').ex
 
 You should end up with `Expert-Motion/runs/train/exp/weights/train-3750.pt` (the checkpoint all MMC-Dance generation uses), the `Expert-Motion/data/dataset_backups/` cache, and the FineDance test slices under `Expert-Motion/data/test/` (`wavs/`, `wavs_sliced/`, `baseline_feats/`, `label/`, `motions/`). If the archive unpacks into a different folder, move its contents so these paths exist.
 
-**2. Beat-phase critic checkpoint.** Included: `Evaluation-Musicality/data/critic/critic_v5.pt`. Nothing to download.
+**2. Beat-phase critic checkpoint.** Included: `Evaluation-Musicality/data/critic/mmc_dance_critic.pt`. Nothing to download.
 
 **3. Real-dance data for the evaluation scripts (only needed for the real-dance reference rows).**
 - **FineDance** (7.7 h): download the public release from the dataset authors' links at <https://github.com/li-ronghui/FineDance> and place it at `Evaluation-Musicality/data/finedance/finedance/` with the subfolders `label_json/`, `motion/`, `music_npy/` and `music_wav/`.

@@ -1,6 +1,6 @@
 """Motorica main comparison table, same layout as finedance_main_table.py (2026-11-10).
 
-Rows: Real dance, MACE (released), Ours (critic v5 + gain). Every cell is ours (3 samples per slice):
+Rows: Real dance, MACE (released), MMC-Dance. Every cell is ours (3 samples per slice):
 the MACE paper has no Motorica numbers. Motorica is out of domain for both models (trained on FineDance).
 
   FID_k, FID_g, DIV_k, DIV_g : authors' protocol (authors_metrics code) against their FineDance test reference, from
@@ -40,8 +40,8 @@ def build():
     spec = {  # row: (fid dict, beat key, fsr key, lock key, loud key)
         'Real dance': (None, 'real', 'real', 'Real dance', 'Real dance'),
         'MACE': (cmp_b['released'], 'released', 'released', 'MACE released', 'MACE released'),
-        'Ours (critic v5 + gain)': (cmp_g['gain'], 'gain', 'gain', 'Ours critic v5 + gain',
-                                    'Ours (critic v5 + mask + gain)'),
+        'MMC-Dance': (cmp_g['gain'], 'gain', 'gain', 'MMC-Dance',
+                                    'MMC-Dance'),
     }
     rows = {}
     for row, (f, b, s, lk, ld) in spec.items():

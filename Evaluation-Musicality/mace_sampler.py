@@ -179,7 +179,7 @@ class MaceSampler:
         jitter), the cheapest way to move every joint at once. Frozen, accents must come from the joints.
         grad_smooth (option, 2026-11-08; 0 = off, identical to before): Gaussian low-pass (sigma in frames) of the guidance
         gradient along time, before the RMS normalisation, so the step changes the pose only slowly (accent scale) and cannot
-        add frame-to-frame twitching (critic v5 guidance gave jitter about the hip and other joints).
+        add frame-to-frame twitching (MMC critic guidance gave jitter about the hip and other joints).
         gain_ref (option, 2026-11-08; 0 = off, identical to before): motion-proportional guidance gain. The step is
         multiplied per frame by w(t) = min(1, v(t) / gain_ref), v = the x0 prediction's own root-relative mean joint speed
         (m/s, Gaussian-smoothed sigma 8 frames, no gradient). The critic is RMS-normalised per window and the step is

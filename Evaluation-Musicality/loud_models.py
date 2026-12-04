@@ -43,8 +43,8 @@ MODELS = {   # label -> data dir (FineDance test generations, 84 slices)
     'MACE released': 'mace_test',
     'MACE mask2s': 'mace_test_local2s',
     'Ours final': 'mace_test_mask2s_guide10_s0.003_foot10_frz',
-    'Ours critic v5': 'mace_test_mask2s_criticv5_s0.003_foot10_frz',
-    'Ours critic v5 + gain': 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10',
+    'MMC-Dance (no gain)': 'mace_test_mmc_nogain',
+    'MMC-Dance': 'mace_test_mmc',
     'Ours mask + guidance': 'mace_test_mask2s_guide10_s0.003',
     'Ours + foot term': 'mace_test_mask2s_guide10_s0.003_foot10_10seeds',
     'Abl - mask': 'mace_test_abl_nomask', 'Abl - critic': 'mace_test_abl_nocritic', 'Abl - foot': 'mace_test_abl_nofoot', 'Abl - frozen root': 'mace_test_abl_nofrz',
@@ -124,7 +124,7 @@ def main():
     res['Real dance']['q_wilcoxon'] = res['Real dance']['p_wilcoxon']
 
     paired = {}
-    for a, b in (('Ours critic v5', 'MACE released'), ('Ours final', 'MACE released'), ('Ours critic v5', 'Ours final')):
+    for a, b in (('MMC-Dance (no gain)', 'MACE released'), ('Ours final', 'MACE released'), ('MMC-Dance (no gain)', 'Ours final')):
         if a in per and b in per:
             dd = per[a]['delta'] - per[b]['delta']
             paired[f'{a} - {b}'] = {'diff': float(dd.mean()), 'ci': boot_ci(dd, rng), 'p_perm': signflip_p(dd, rng),

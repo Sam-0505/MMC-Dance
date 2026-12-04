@@ -39,8 +39,8 @@ from robustness_loud import motion_signals  # noqa: E402
 
 TRIM = 4 * FPS
 SEED = 0
-MODELS = {'finedance': (1, ['MACE released', 'Ours critic v5 + gain']),
-          'motorica': (3, ['MACE released', 'Ours critic v5 + gain'])}
+MODELS = {'finedance': (1, ['MACE released', 'MMC-Dance']),
+          'motorica': (3, ['MACE released', 'MMC-Dance'])}
 LATE = {}
 STATS = ('BPL', 'r_band', 'BPL_aw', 'r_lock')
 
@@ -114,7 +114,7 @@ def main():
 
     res = {label: stats(v) for label, v in clip.items() if label not in late}
     comps = {}
-    ours, base = 'Ours critic v5 + gain', 'MACE released'
+    ours, base = 'MMC-Dance', 'MACE released'
     early = [m for m in labels if m not in late]
     for A_, B_ in [(ours, 'Real dance'), (ours, base), (base, 'Real dance')] + [(m, 'Real dance') for m in early if m not in (ours, base)]:
         comps[f'{A_} - {B_}'] = compare(A_, B_)

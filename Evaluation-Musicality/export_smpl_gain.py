@@ -1,10 +1,10 @@
 """Export one test slice of the render_fix_compare.py videos as SMPL motion .pkl files for the Motion Projector / Appearance
-Expert / pink mannequin renders (2026-11-08): the real dancer (real), MACE released (oneshot) and ours = critic v5 + gain
+Expert / pink mannequin renders (2026-11-08): the real dancer (real), MACE released (oneshot) and ours = MMC-Dance
 with mask, frozen root rotation and foot term (gain).
 
 Defaults = the loudness_198_slice0 videos (seed 3). Lock example: --slice 161_slice2 --seed 6 --tag lock.
 
-The MACE motions are the stored samples (mace_test, mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10), regenerated for all 84
+The MACE motions are the stored samples (mace_test, mace_test_mmc), regenerated for all 84
 test slices in one batch (same seed -> same noise) because the stored runs keep joints only, not the SMPL rotations, and
 checked against the stored joints (max error < 2 cm). The settings of the gain10 run are not recorded anywhere, so the
 candidates below are tried in order and the first that reproduces the stored joints is used (the check makes the guess safe).
@@ -34,7 +34,7 @@ from export_smpl_examples import yup_to_zup  # noqa: E402
 from model.metric import SMPLSkeleton  # noqa: E402
 
 STORED = {'oneshot': os.path.join(HERE, 'data', 'mace_test', 'joints.npy'),
-          'gain': os.path.join(HERE, 'data', 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10', 'joints.npy')}
+          'gain': os.path.join(HERE, 'data', 'mace_test_mmc', 'joints.npy')}
 OUT = os.path.join(HERE, 'data', 'appearance_examples')
 CANDIDATES = [dict(grad_smooth=0.0, gain_ref=0.49), dict(grad_smooth=4.0, gain_ref=0.49)]
 

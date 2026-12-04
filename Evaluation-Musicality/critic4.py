@@ -1,4 +1,4 @@
-"""Critic v5 (2026-11-08): low-capacity, phase-marginalised beat-synchronous critic (the only critic kept).
+"""MMC critic (2026-11-08): low-capacity, phase-marginalised beat-synchronous critic (the only critic kept).
 
 Why: critics v1-v3 used constant-shift wrong-time negatives, but our PLV ignores a constant offset and real dancers lock at a
 song-specific offset, so they failed their gates. v4 built the symmetry in (global beat phase is a nuisance, phase
@@ -25,7 +25,7 @@ v5 keeps v4's grid and score with a ~80-parameter motion side. (v1-v4 code remov
 No PLV values, labels or code are used. Released / generated dances are used only in critic_gate4.py.
 
     cd Expert-Motion
-    .venv/bin/python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/critic_v5.pt
+    .venv/bin/python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/mmc_dance_critic.pt
 """
 import argparse
 import math

@@ -33,7 +33,7 @@ N = '161_slice2'
 FPS, PH, PW, HEAD, FOOT = 30, 800, 450, 92, 60
 PINK, BG = (0.96, 0.48, 0.68, 1.0), (0.95, 0.94, 0.95, 1.0)
 KEYS = ['real', 'oneshot', 'gain']
-LABELS = {'real': 'Real dancer', 'oneshot': 'MACE released', 'gain': 'Ours: critic v5 + gain'}
+LABELS = {'real': 'Real dancer', 'oneshot': 'MACE released', 'gain': 'MMC-Dance'}
 COLORS = {'real': (31, 119, 180), 'oneshot': (230, 92, 0), 'gain': (23, 150, 60)}
 
 

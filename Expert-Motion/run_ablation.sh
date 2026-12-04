@@ -1,5 +1,5 @@
 #!/bin/bash
-# Leave-one-out ablation of the headline model (2026-11-10): full = mask 2 s + critic v5 guidance (0.003) + foot term (10) +
+# Leave-one-out ablation of the headline model (2026-11-10): full = mask 2 s + MMC critic guidance (0.003) + foot term (10) +
 # frozen root rotation + gain (0.49), FineDance 84 slices, 10 seeds (same seeds/noise as the stored runs -> paired).
 # Settings check: the CLI with the full flags reproduced the stored gain10 seed 0 exactly (max |diff| 0.0 m).
 #   - mask:   full attention (no --local_attn)
@@ -14,7 +14,7 @@ cd "$(dirname "$0")"
 E=../Evaluation-Musicality
 P=.venv/bin/python
 L=logs/ablation; mkdir -p $L
-CK=$E/data/critic/critic_v5.pt
+CK=$E/data/critic/mmc_dance_critic.pt
 export WANDB_MODE=offline
 log() { echo "$(date +%T) $*" >> $L/status.log; }
 gen() {  # name, extra flags...

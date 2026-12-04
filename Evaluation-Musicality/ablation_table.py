@@ -40,12 +40,12 @@ FULL = 'Full (headline)'
 ROWS = [  # label, data dir, fsr key, Lock/Loud model key
     ('MACE released', 'mace_test', 'released', 'MACE released'),
     ('+ mask only', 'mace_test_local2s', 'mask', 'MACE mask2s'),
-    ('Full - gain', 'mace_test_mask2s_criticv5_s0.003_foot10_frz', 'nogain', 'Ours critic v5'),
+    ('Full - gain', 'mace_test_mmc_nogain', 'nogain', 'MMC-Dance (no gain)'),
     ('Full - mask', 'mace_test_abl_nomask', 'nomask', 'Abl - mask'),
     ('Full - critic', 'mace_test_abl_nocritic', 'nocritic', 'Abl - critic'),
     ('Full - foot term', 'mace_test_abl_nofoot', 'nofoot', 'Abl - foot'),
     ('Full - frozen root', 'mace_test_abl_nofrz', 'nofrz', 'Abl - frozen root'),
-    (FULL, 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10', 'full', 'Ours critic v5 + gain'),
+    (FULL, 'mace_test_mmc', 'full', 'MMC-Dance'),
 ]
 AUTH = [('FID_k', 'FID_k', False), ('FID_g', 'FID_g', False), ('DIV_k', 'Div_k', True), ('DIV_g', 'Div_g', True),
         ('BAS', 'BAS', True)]

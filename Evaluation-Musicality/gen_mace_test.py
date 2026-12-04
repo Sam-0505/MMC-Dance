@@ -52,7 +52,7 @@ def main():
     ap.add_argument('--gain_ref', type=float, default=0.0, help='motion-proportional guidance gain: reference speed m/s (0 = off; 0.49 = real FineDance median)')
     ap.add_argument('--critic_guide', action='store_true',
                     help='guide with the frozen music-motion critic (critic.py) instead of the beat-locking score')
-    ap.add_argument('--critic_ckpt', default=None, help='critic checkpoint for --critic_guide (default data/critic/critic_v5.pt)')
+    ap.add_argument('--critic_ckpt', default=None, help='critic checkpoint for --critic_guide (default data/critic/mmc_dance_critic.pt)')
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
 

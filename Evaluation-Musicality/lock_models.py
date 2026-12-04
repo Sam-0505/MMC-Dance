@@ -37,14 +37,14 @@ from robustness_loud import motion_signals, matches, TEMPO_TOL  # noqa: E402
 T, FPS, BW = 1020, 30, 0.15
 FD_MODELS = {'MACE released': 'mace_test', 'MACE mask2s': 'mace_test_local2s',
              'Ours final': 'mace_test_mask2s_guide10_s0.003_foot10_frz',
-             'Ours critic v5': 'mace_test_mask2s_criticv5_s0.003_foot10_frz',
-             'Ours critic v5 + gain': 'mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10',
+             'MMC-Dance (no gain)': 'mace_test_mmc_nogain',
+             'MMC-Dance': 'mace_test_mmc',
              'Ours mask + guidance': 'mace_test_mask2s_guide10_s0.003',
              'Abl - mask': 'mace_test_abl_nomask', 'Abl - critic': 'mace_test_abl_nocritic', 'Abl - foot': 'mace_test_abl_nofoot', 'Abl - frozen root': 'mace_test_abl_nofrz', 'Ours + foot term': 'mace_test_mask2s_guide10_s0.003_foot10_10seeds'}
 MOT_MODELS = {'MACE released': 'mace', 'MACE mask2s': 'mace_local2s',
               'Ours final': 'mace_local2s_guide_s0.003_foot10_frz',
-              'Ours critic v5': 'mace_local2s_criticv5_s0.003_foot10_frz',
-              'Ours critic v5 + gain': 'mace_local2s_criticv5_s0.003_foot10_frz_gain',
+              'MMC-Dance (no gain)': 'mace_mmc_nogain',
+              'MMC-Dance': 'mace_mmc',
               'Ours mask + guidance': 'mace_local2s_guide_s0.003',
               'Ours + foot term': 'mace_local2s_guide_s0.003_foot10',
               'Ours AIST++': 'ours_aist'}

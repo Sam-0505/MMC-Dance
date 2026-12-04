@@ -36,8 +36,8 @@ MODELS = {
     'MACE released': 'mace',
     'MACE mask2s': 'mace_local2s',
     'Ours final': 'mace_local2s_guide_s0.003_foot10_frz',
-    'Ours critic v5': 'mace_local2s_criticv5_s0.003_foot10_frz',
-    'Ours critic v5 + gain': 'mace_local2s_criticv5_s0.003_foot10_frz_gain',
+    'MMC-Dance (no gain)': 'mace_mmc_nogain',
+    'MMC-Dance': 'mace_mmc',
     'Ours mask + guidance': 'mace_local2s_guide_s0.003',
     'Ours + foot term': 'mace_local2s_guide_s0.003_foot10',
 
@@ -48,9 +48,9 @@ if '--only' in sys.argv:   # comma-separated model labels
     MODELS = {k: v for k, v in MODELS.items() if k in _keep}
 TAG = ''
 if '--gain_only' in sys.argv:
-    # 2026-11-08: other models + only Ours = critic v5 + mask + motion gain (generate with gen_mace_motorica.py --gain_ref 0.49)
+    # 2026-11-08: other models + only Ours = MMC critic + mask + motion gain (generate with gen_mace_motorica.py --gain_ref 0.49)
     MODELS = {k: v for k, v in MODELS.items() if not k.startswith(('Ours', 'MACE mask'))}
-    MODELS['Ours (critic v5 + mask + gain)'] = 'mace_local2s_criticv5_s0.003_foot10_frz_gain'
+    MODELS['MMC-Dance'] = 'mace_mmc'
     TAG = '_gain'
 if '--only' in sys.argv:
     TAG += '_only'
@@ -134,7 +134,7 @@ def main():
     res['Real dance']['q_wilcoxon'] = res['Real dance']['p_wilcoxon']
 
     paired = {}
-    for a, b in (('Ours critic v5', 'MACE released'), ('Ours final', 'MACE released'), ('Ours critic v5', 'Ours final')):
+    for a, b in (('MMC-Dance (no gain)', 'MACE released'), ('Ours final', 'MACE released'), ('MMC-Dance (no gain)', 'Ours final')):
         if a in per and b in per:
             dd = per[a]['delta'] - per[b]['delta']
             paired[f'{a} - {b}'] = {'diff': float(dd.mean()), 'ci': boot_ci(dd, rng), 'p_perm': signflip_p(dd, rng),

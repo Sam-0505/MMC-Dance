@@ -10,7 +10,7 @@ seen by the critic), 8 s windows (stride 240), unit = song (mean over its clips,
 Pass = G1 and G2 and G3. Other sets (mask, final) are reported, not gated. Writes results/critic_gate4.json.
 
     cd Expert-Motion
-    .venv/bin/python ../Evaluation-Musicality/critic_gate4.py --critic ../Evaluation-Musicality/data/critic/critic_v5.pt
+    .venv/bin/python ../Evaluation-Musicality/critic_gate4.py --critic ../Evaluation-Musicality/data/critic/mmc_dance_critic.pt
 """
 import argparse
 import json

@@ -8,7 +8,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, 'results')
 DS = [('finedance', 'FineDance', '19 songs, seed 1'), ('motorica', 'Motorica', '52 pieces, 3 samples per slice')]
-NAMES = {'Real dance': 'Real dance', 'MACE released': 'MACE-Dance', 'Ours critic v5 + gain': 'Ours (critic v5 + gain)'}
+NAMES = {'Real dance': 'Real dance', 'MACE released': 'MACE-Dance', 'MMC-Dance': 'MMC-Dance'}
 
 
 def pct(x, d=2):

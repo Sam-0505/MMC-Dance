@@ -16,17 +16,17 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.getcwd())
 BEAT_COL = 34  # beat one-hot column of the 35 baseline music features
 SIGMA = 2  # Gaussian low-pass of the joints (frames), as the guidance
-CKPT = os.path.join(HERE, 'data', 'critic', 'critic_v5.pt')
+CKPT = os.path.join(HERE, 'data', 'critic', 'mmc_dance_critic.pt')
 
 
 def load_critic(device='cuda', path=None):
-    """Frozen critic v5 (critic4.Critic4); comma-separated paths give critic4.Ensemble (mean score)."""
+    """Frozen MMC critic (critic4.Critic4); comma-separated paths give critic4.Ensemble (mean score)."""
     from critic4 import Critic4, Ensemble
     if path and ',' in path:
         return Ensemble([load_critic(device, p) for p in path.split(',')]).eval()
     ck = torch.load(path or CKPT, map_location=device)
     if ck.get('kind') != 'd' or not ck['cfg'].get('lite'):
-        raise ValueError(f'{path or CKPT}: not a critic v5 checkpoint (old critics were removed 2026-11-08)')
+        raise ValueError(f'{path or CKPT}: not a MMC critic checkpoint (old critics were removed 2026-11-08)')
     m = Critic4(ck['cfg']).to(device)
     m.load_state_dict(ck['model'])
     m.eval()

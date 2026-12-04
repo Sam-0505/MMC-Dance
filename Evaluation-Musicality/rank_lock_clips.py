@@ -3,7 +3,7 @@
 For every FineDance test clip i and seed s: r_own = |mean_t exp(i(phi(t) - theta_own(t)))| of the band-passed QoM against the clip's own
 beat phase (constant offset free), r_wrong = the same against the beats of the 3 tempo-matched wrong-song clips rescaled to the own
 tempo, delta = r_own - r_wrong, offset = mean phase difference in beats. Same code, trim, bandwidth and pairing as lock_models.py.
-Writes results/lock_clip_rank.json and prints the clips where ours (critic v5 + gain) is high and MACE released is not.
+Writes results/lock_clip_rank.json and prints the clips where ours (MMC-Dance) is high and MACE released is not.
 
     cd Expert-Motion
     .venv/bin/python ../Evaluation-Musicality/rank_lock_clips.py [--seeds 10]
@@ -21,7 +21,7 @@ sys.path.insert(0, os.getcwd())
 import lock_models as LM  # noqa: E402
 from robustness_loud import motion_signals  # noqa: E402
 
-OURS = 'Ours critic v5 + gain'
+OURS = 'MMC-Dance'
 REL = 'MACE released'
 
 

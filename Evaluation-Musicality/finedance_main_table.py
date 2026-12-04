@@ -1,4 +1,4 @@
-"""FineDance main table: Real dance, MACE-Dance (released) and MMC-Dance (ours = critic v5 + gain).
+"""FineDance main table: Real dance, MACE-Dance (released) and MMC-Dance (ours = MMC-Dance).
 
 Columns: FID_k, FID_g, DIV_k, DIV_g, BAS (authors' code, MACE Table 2 protocol) + FSR, Lock (BPL), Loud (IMC), all ours.
 Every cell is computed from the generated samples (FineDance test, 84 slices, 19 songs): seed 1 (the first sample per slice;
@@ -23,8 +23,8 @@ ORDER = ['Real dance', 'MACE-Dance', 'MMC-Dance (ours)']
 KEYS = {
     'Real dance': dict(am='real', lock='Real dance', loud='Real dance', fsr='real'),
     'MACE-Dance': dict(am='mace_test', lock='MACE released', loud='MACE released', fsr='released'),
-    'MMC-Dance (ours)': dict(am='mace_test_mask2s_criticv5_s0.003_foot10_frz_gain10',
-                             lock='Ours critic v5 + gain', loud='Ours critic v5 + gain', fsr='gain'),
+    'MMC-Dance (ours)': dict(am='mace_test_mmc',
+                             lock='MMC-Dance', loud='MMC-Dance', fsr='gain'),
 }
 
 
