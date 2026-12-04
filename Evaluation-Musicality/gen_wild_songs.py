@@ -6,8 +6,8 @@ ends, so the shown window starts at frame PRE*30 = the requested start), and EDG
 the 84 FineDance test slices, because ours' critic guidance contrasts each slice with the other songs in the batch (critic_groups);
 the settings are those of the evaluated runs (MACE released: MaceSampler.sample; ours: local attention 2 s, lock_guide 0.003, t_max 600,
 root-relative, foot 10 iters mu 0.1, frozen root rotation, critic v5, gain_ref 0.49, grad_smooth 0 = export_smpl_gain CANDIDATES[0]).
-MACE-Dance and MMC-Dance need a FineDance genre label; --genre sets it for every song. Needs the FineDance test features and
-data/mace_test/names.json (produced by gen_mace_test.py) and the critic checkpoint data/critic/critic_v5.pt (critic4.py).
+MACE-Dance and MMC-Dance need a FineDance genre label; --genre sets it for every song. Needs the Motion Expert test data in Expert-Motion/data/test (run from Expert-Motion) and the critic
+checkpoint data/critic/critic_v5.pt (included in the repository; critic4.py retrains it).
 
     cd Expert-Motion
     .venv/bin/python ../Evaluation-Musicality/gen_wild_songs.py --ffmpeg $FF --genre Choreography \
@@ -81,8 +81,8 @@ def main():
 
     wild = [cut_song(n, p, seconds(s), a.pre, a.ffmpeg) for n, p, s in a.song]
     wnames = [n for n, _, _ in a.song]
-    meta = json.load(open(os.path.join(HERE, 'data', 'mace_test', 'names.json')))
-    tnames, tgen = meta['names'], meta['genres']
+    tnames = sorted(f[:-4] for f in os.listdir(os.path.join('data', 'test', 'baseline_feats')))   # the 84 FineDance test slices
+    tgen = [json.load(open(os.path.join('data', 'test', 'label', n.split('_')[0] + '.json')))['style2'] for n in tnames]
     tfeats = [np.load(os.path.join('data', 'test', 'baseline_feats', n + '.npy')) for n in tnames]
     feats = np.stack(tfeats + wild).astype(np.float32)
     genres = tgen + [a.genre] * len(wild)

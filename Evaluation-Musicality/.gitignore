@@ -1,4 +1,7 @@
-data/
+data/*
+!data/critic/
+data/critic/*
+!data/critic/critic_v5.pt
 __pycache__/
 site/videos/
 demo/out/

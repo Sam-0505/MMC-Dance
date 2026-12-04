@@ -6,7 +6,7 @@ Samir Kumar Patro, Xin Li · Texas A&M University
 [![arXiv](https://img.shields.io/badge/arXiv-2612.01167-green)](https://arxiv.org/abs/2612.01167)
 [![Project Page](https://img.shields.io/badge/Project_Page-MMC--Dance-blue)](https://sam-0505.github.io/MMC-Dance/)
 
-This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. Setup notes are [further below](#setup-notes-tested-on-a-single-rtx-4090-24-gb).
+This repository is a fork of [AMAP-ML/MACE-Dance](https://github.com/AMAP-ML/MACE-Dance). It contains the code for **MMC-Dance**, which builds on the released MACE-Dance Motion Expert, and the code for two new music–motion metrics. Setup (weights, data, environment) is [further below](#setup-tested-on-a-single-rtx-4090-24-gb).
 
 ### What is in the paper
 
@@ -32,10 +32,10 @@ MMC-Dance does not retrain the Motion Expert. It samples from the released MACE-
 
 ### 1. Generating dance from audio
 
-MMC-Dance samples from the released MACE-Dance checkpoint (see the setup notes below), so no training of the Motion Expert is needed. From `Expert-Motion/`, with the Motion Expert environment active:
+MMC-Dance samples from the released MACE-Dance checkpoint (see the setup section below), so no training of the Motion Expert is needed. From `Expert-Motion/`, with the Motion Expert environment active:
 
 ```bash
-# any song: a 34 s segment starting at the given time (needs the critic from step 2 and the FineDance test set generated once)
+# any song: a 34 s segment starting at the given time (uses the critic checkpoint included in the repository)
 python ../Evaluation-Musicality/gen_wild_songs.py --ffmpeg ffmpeg --genre Choreography \
     --song mysong /path/to/song.mp3 0:48 --models oneshot gain
 
@@ -51,7 +51,7 @@ python ../Evaluation-Musicality/gen_mace_test.py --seeds 10 \
 
 ### 2. Training the beat guidance
 
-The guidance comes from a small frozen beat-phase critic (`critic4.py`, v5: low capacity, 4 body-part speeds), trained once on FineDance:
+The guidance comes from a small frozen beat-phase critic (`critic4.py`, v5: low capacity, 4 body-part speeds), trained on FineDance. The trained checkpoint is **included in the repository** (`Evaluation-Musicality/data/critic/critic_v5.pt`, 2 KB), so steps 1 and 3 work without training. To retrain it:
 
 ```bash
 python ../Evaluation-Musicality/critic4.py --lite --lr 1e-2 --seed 0 --out ../Evaluation-Musicality/data/critic/critic_v5.pt
@@ -92,12 +92,28 @@ MMC-Dance builds on MACE-Dance; its BibTeX is at the end of this file.
 
 ---
 
-## Setup notes (tested on a single RTX 4090, 24 GB)
+## Setup (tested on a single RTX 4090, 24 GB)
 
-**Weights.** The MACE-Dance Motion Expert weights are not gated, but are packaged as a `.7z` archive in
-<https://huggingface.co/GD-ML/MACE-Dance> (`Expert-Motion/Expert-Motion.7z`). Extract it with `py7zr` (or `7z`)
-into `Expert-Motion/`. It provides `runs/train/exp/weights/train-3750.pt`, the `data/dataset_backups/` cache and
-test wavs under `data/test/wavs/`. MMC-Dance only uses the Motion Expert.
+Model weights and datasets are **not** stored in this repository (`data/`, `runs/` and similar folders are git-ignored). Set them up as follows; all paths are relative to the repository root.
+
+**1. MACE-Dance Motion Expert weights and test data.** They are not gated, but are packaged as a `.7z` archive on
+<https://huggingface.co/GD-ML/MACE-Dance> (`Expert-Motion/Expert-Motion.7z`). Download it, extract it with `py7zr` (or `7z`) into `Expert-Motion/`:
+
+```bash
+pip install py7zr huggingface_hub
+huggingface-cli download GD-ML/MACE-Dance Expert-Motion/Expert-Motion.7z --local-dir .
+python -c "import py7zr; py7zr.SevenZipFile('Expert-Motion/Expert-Motion.7z').extractall('Expert-Motion')"
+```
+
+You should end up with `Expert-Motion/runs/train/exp/weights/train-3750.pt` (the checkpoint all MMC-Dance generation uses), the `Expert-Motion/data/dataset_backups/` cache, and the FineDance test slices under `Expert-Motion/data/test/` (`wavs/`, `wavs_sliced/`, `baseline_feats/`, `label/`, `motions/`). If the archive unpacks into a different folder, move its contents so these paths exist.
+
+**2. Beat-phase critic checkpoint.** Included: `Evaluation-Musicality/data/critic/critic_v5.pt`. Nothing to download.
+
+**3. Real-dance data for the evaluation scripts (only needed for the real-dance reference rows).**
+- **FineDance** (7.7 h): download the public release from the dataset authors' links at <https://github.com/li-ronghui/FineDance> and place it at `Evaluation-Musicality/data/finedance/finedance/` with the subfolders `label_json/`, `motion/`, `music_npy/` and `music_wav/`.
+- **Motorica Dance** (Motorica evaluation only): download the dataset (links are in the Listen, Denoise, Action! repository, <https://github.com/simonalexanderson/ListenDenoiseAction>) and place it at `Evaluation-Musicality/data/motorica/motorica_dance_dataset/` with `bvh/` and `wav/`.
+
+**4. SMPL model (only for rendering).** `Motion-Projector/` needs the SMPL neutral model at `Motion-Projector/models/smpl/SMPL_NEUTRAL_chumpyfree.pkl` (register and download it from <https://smpl.is.tue.mpg.de>). The ViTPose and YOLO weights fetched by `Motion-Projector/download_weights.py` are only needed to extract poses from video, not for MMC-Dance.
 
 **Environment.** The Motion Expert needs torch 2.4.0, and `transformers` must be `<5`
 (`transformers` 5.x removed APIs that `mamba-ssm` imports). Install the prebuilt wheels
@@ -110,9 +126,7 @@ pip install "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.5.3
 pip install pytorch3d==0.7.8 --find-links https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py310_cu121_pyt240/download.html
 ```
 
-**Scope of the Motion Expert.** `Expert-Motion/test.py` evaluates on the released test set
-and writes SMPL motion to `eval/`. It does not take an arbitrary song, and it does not render
-video.
+**Scope.** `Expert-Motion/test.py` is the original MACE-Dance test script: it evaluates on the released test set and writes SMPL motion to `eval/`. To dance to an arbitrary song use `Evaluation-Musicality/gen_wild_songs.py` (section 1). Neither renders video; see `Motion-Projector/` for that.
 
 ---
 
